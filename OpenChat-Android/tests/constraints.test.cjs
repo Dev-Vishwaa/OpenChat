@@ -1,6 +1,7 @@
 const fs=require('fs');
+const path=require('path');
 const assert=require('node:assert/strict');
-const code=fs.readFileSync('assets/constraints.js','utf8');
+const code=fs.readFileSync(path.join(__dirname,'..','assets','constraints.js'),'utf8');
 const {layoutRules,patentQueries,verifyReferences}=new Function(code+'\nreturn {layoutRules,patentQueries,verifyReferences}')();
 const rule=layoutRules('pdf','Create a plan titled Launch for a store. Four sections and dates relative to opening.');
 assert.match(rule.prompt,/relative deadlines/);

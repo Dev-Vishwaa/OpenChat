@@ -1,12 +1,12 @@
 {
-  "name": "frontend",
+  "name": "openchat-frontend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Browser interface and Playwright verification scripts for OpenChat",
   "main": "app.js",
   "scripts": {
     "test": "python ../verification/browser_rendering.py -q"
   },
-  "keywords": [],
+  "keywords": ["openchat", "ai", "chat", "frontend"],
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.62.1"

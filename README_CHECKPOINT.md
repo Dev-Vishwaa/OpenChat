@@ -1,9 +1,7 @@
-# OpenChat improvement checkpoint
+# OpenChat improvement checkpoint (historical)
 
-Checkpoint 9 records 26 of 26 completed tasks.
+> Note: This document records a past milestone (Checkpoint 9 — 26 of 26 tasks completed). Current setup, test counts, and roadmap details live in [SETUP.md](SETUP.md), [ROADMAP.md](ROADMAP.md), and [CHANGELOG.md](CHANGELOG.md).
 
-See SETUP.md for startup instructions, ROADMAP.md for the task list and verification/run_009.md for verification.
+At Checkpoint 9, Linux verification recorded 48 backend tests and 10 Chromium tests passing, a clean `pip check`, offline search selecting 6 of 6 relevant sources versus 3 of 6 originally, Word/Excel/PowerPoint templates reopening cleanly, and PDF text recovered from offline Chromium output. Startup and tests use no paid project API calls.
 
-Linux: 48 backend tests and 10 Chromium tests passed. The clean Python environment passed pip check. Offline search selected 6 of 6 relevant sources versus 3 of 6 for the original ordering. Word, Excel and PowerPoint templates reopened successfully, and text was recovered from the offline Chromium PDF. Startup and tests use no paid project API calls. See SETUP.md for commands.
-
-Windows, a live Docker Engine, real providers, optional downloaded models and OCR inside a provisioned container still need independent verification. The Docker tests run here exercised simulated transfers and cleanup. A real-engine round-trip script is included.
+Windows, a live Docker Engine, real providers, optional downloaded models, and OCR inside a provisioned container were flagged for independent verification. A real-engine Docker round-trip script is included under `verification/docker_roundtrip.py`.

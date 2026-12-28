@@ -12,21 +12,21 @@ Run OpenChat with its usual start file. The launcher starts PostgreSQL, the bot 
 
 ## Specialists in the main chat
 
-Bot profiles provide identity, expertise, preferences, limits and model settings. The shared behavior in `bot-behavior.json` applies to existing, renamed and newly created bots on both the main chat and direct workspace paths. Follow-ups use the current conversation. A request to draft a prompt or provide a plan only keeps permitted file and history reads where available. Actions described in that draft stay inactive. Ask explicitly to run the task when ready.
+Bot profiles provide identity, expertise, preferences, limits and model settings. The shared behavior in `bot-behavior.json` applies to every user-created or renamed bot on both the main chat and direct workspace paths. Follow-ups use the current conversation. A request to draft a prompt or provide a plan only keeps permitted file and history reads where available. Actions described in that draft stay inactive. Ask explicitly to run the task when ready.
 
-Choose a new bot by its name in the sidebar or by typing `@` in main chat. The automatic selection rules cover the built-in specialties. They do not send new work to a custom profile solely because it has been created.
+OpenChat ships with no pre-built bots or automatic specialty routing. Create your own bots in Bots and invoke them by name in the sidebar or by typing `@` in main chat.
 
-Start a message with **@** or use the **@** button beside the attachment menu. Pick a name with the mouse, or use the arrow keys and Enter. Add another mention before the question to bring in more specialists. Up to five distinct bots can take part.
+Start a message with **@** or use the **@** button beside the attachment menu. Pick a name with the mouse, or use the arrow keys and Enter. Add another mention before the question to bring in more bots. Up to five distinct bots can take part.
 
-- `@Patent Searcher /deepsearch Compare recent storage-controller patents`
-- `@Creative Head /ppt Turn the findings into a six-slide presentation`
-- `@Head of all @Vibe Coder @Creative Head Review the attached prototype and suggest improvements`
+- `@ResearchBot /deepsearch Compare recent storage-controller patents`
+- `@SlidesBot /ppt Turn the findings into a six-slide presentation`
+- `@LeadBot @CoderBot @DesignBot Review the attached prototype and suggest improvements`
 
-**Runtime settings → Auto-select specialists** starts enabled. A local set of rules recognizes clear requests in the five built-in specialties and checks the saved bot names against the current roster. Automatic selection only uses bots matching the chat provider and model. A leading mention selects a bot directly, including a differently configured model. Ordinary messages work when the bot workspace is offline. A specific mention requires a usable bot connection.
+**Runtime settings → Auto-select specialists** is reserved for custom auto-routing rules. A leading `@` mention always selects your bot directly, including a differently configured model. Ordinary messages work when the bot workspace is offline. A specific mention requires a usable bot connection.
 
 The lead uses OpenChat's search, generation, code and preview tools in the current conversation. Attach an upload normally, reference an earlier finished export by filename, or attach a snapshot from the preview. The chat and files stay in OpenChat. This feature does not synchronize independent bot threads, container files or routines.
 
-With two mentions, both specialists review and the first combines their findings. With three or more, the first coordinates and the rest review in parallel. Automatic multi-specialist tasks use Head of all to coordinate when available on the current model. A planned search runs once before reviews. Reviewers work from shared material without running tools. They have 45 seconds each and may be skipped to preserve the answer budget. One lead is responsible for actions and file delivery. Extra reviews use extra provider calls counted against the same OpenChat task and daily limits. Each participant uses its saved primary model connection. Manage assignments in Bots. The normal Bots worker and its fallback settings remain separate.
+With two mentions, both specialists review and the first combines their findings. With three or more, the first coordinates and the rest review in parallel. A planned search runs once before reviews. Reviewers work from shared material without running tools. They have 45 seconds each and may be skipped to preserve the answer budget. One lead is responsible for actions and file delivery. Extra reviews use extra provider calls counted against the same OpenChat task and daily limits. Each participant uses its saved primary model connection. Manage assignments in Bots. The normal Bots worker and its fallback settings remain separate.
 
 **Stop** cancels an individual review. **Stop all** on the lead cancels the turn. **Redirect** stops that work and prepares a new message addressed to the specialist. You can edit it before sending. The conversation saves participant status and elapsed time alongside the final answer.
 

@@ -4,10 +4,12 @@ import hashlib
 import os
 import re
 import secrets
+import shutil
 import subprocess
 import zipfile
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 BUILD = HERE / ".build" / "release"
 BT = HERE / ".tools/build-tools/android-16"
 FRAMEWORK = HERE / ".tools/platform/android-36/android.jar"
@@ -15,7 +17,22 @@ OUT = HERE / "OpenChat-Standalone.apk"
 KEYS = HERE / ".signing"
 
 
+def sync_shared_assets():
+    """Copy shared mascot sprites and logo from frontend/ so they are not duplicated in git."""
+    src_mascots = ROOT / "frontend" / "mascots"
+    dst_mascots = HERE / "assets" / "mascots"
+    dst_mascots.mkdir(parents=True, exist_ok=True)
+    for path in src_mascots.iterdir():
+        if path.name.endswith(("-60.png", "-still.png", ".css")):
+            shutil.copyfile(path, dst_mascots / path.name)
+    logo = ROOT / "frontend" / "logo.jpg"
+    if logo.is_file():
+        shutil.copyfile(logo, HERE / "assets" / "logo.jpg")
+
+
 def build(test=False):
+    if not test:
+        sync_shared_assets()
     BUILD = HERE / ".build" / ("instrumentation" if test else "release")
     project = HERE / "tests" if test else HERE
     package = "app/openchat/tests" if test else "app/openchat/mobile"

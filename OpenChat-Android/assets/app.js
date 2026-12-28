@@ -4,8 +4,8 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&
 const icon=i=>`<i data-lucide="${i}"></i>`;
 const btn=(act,i,text='',id='',cls='')=>`<button class="${cls}" data-act="${act}" data-id="${esc(id)}" aria-label="${esc(text||act)}">${i?icon(i):''}${esc(text)}</button>`;
 const icons=()=>lucide.createIcons();
-const avatar=bot=>`<span class="oc-mascot" data-mascot="${esc(bot==='group'?'lead':state.custom?.[bot]?.avatar||bot)}"></span>`;
-const names={scout:'Opportunist',lead:'Head of all',artist:'Creative Head',researcher:'Patent Searcher',coder:'Vibe Coder',group:"Boss’s Group"};
+const avatar=bot=>`<span class="oc-mascot" data-mascot="${esc(state.custom?.[bot]?.avatar||'lead')}"></span>`;
+const names={};
 const tools={search:'Web search',deep:'Deep search',patents:'Deep search · Patent abstracts',page:'Read page',pdf:'PDF',docx:'Word',pptx:'Presentation',xlsx:'Spreadsheet',csv:'CSV',html:'App or game',image:'Image',md:'Markdown',python:'Python',js:'JavaScript'};
 const modeList=['Fast','Balanced','Precise'];
 let seq=0, pending=new Map();
@@ -42,11 +42,12 @@ function refresh(){
  $('#mode').innerHTML=state.mode+icon('chevron-down');
  let list=state.threads.slice().sort((a,b)=>Number(!!b.pin)-Number(!!a.pin)||b.t-a.t);
  $('#bots').hidden=!!state.fold;
- $('#bots').innerHTML=Object.keys(names).map(id=>{
+ const botIds=Object.keys(names);
+ $('#bots').innerHTML=botIds.length?botIds.map(id=>{
  let a=list.find(t=>t.id===id);
  const preview=a?.last?.replace(/(\*\*|__)(.+?)\1/g,'$2').replace(/^#+\s*/,'');
  return `<button data-act="open" data-id="${id}" class="${id===chat.id?'active':''}">${avatar(id)}<div class="grow"><div class="row"><b class="cut">${esc(names[id])}</b><time>${a?day(a.t):''}</time></div><small class="cut">${esc(task?.chat===id?'Working…':preview||roles[id].hint)}</small></div></button>`
- }).join('');
+ }).join(''):btn('newBot','plus','Create your first bot');
  $('#filter').innerHTML=`<span class="cut">${esc(activeProject||'All chats')}</span>`+icon('chevron-down');
  $('#history').innerHTML=list.filter(a=>!a.bot&&(!activeProject||a.project===activeProject)).map(a=>`<button data-act="open" data-id="${a.id}" class="${chat.id===a.id?'active':''}">${a.pin?icon('pin'):''}<span class="cut">${esc(a.title)}</span></button>`).join('');
  let u=state.usage[today()]||{};
@@ -179,7 +180,11 @@ function settings(){
  btn('saveSettings','check','Save settings','','primary')+btn('testLink','radio','Test saved provider')+btn('team','bot','Manage bots')+btn('stats','chart-no-axes-column','Usage')+btn('kill','power','Stop all activity'))
  Appearance.mount();
 }
-function listBots(action){return Object.entries(names).map(([id,n])=>`<button data-act="${action}" data-id="${id}">${avatar(id)}<div class="grow"><b>${esc(n)}</b><br><small>${esc(roles[id].hint)}</small></div>${icon('chevron-right')}</button>`).join('')}
+function listBots(action){
+ const entries=Object.entries(names);
+ if(!entries.length)return '<p class="muted">No bots yet. Create your own bot to get started.</p>';
+ return entries.map(([id,n])=>`<button data-act="${action}" data-id="${id}">${avatar(id)}<div class="grow"><b>${esc(n)}</b><br><small>${esc(roles[id].hint)}</small></div>${icon('chevron-right')}</button>`).join('')
+}
 function registerBots(){
  for(let [id,bot] of Object.entries(state.custom)){
  if(!/^custom_[a-z0-9]+$/.test(id))continue;
@@ -311,7 +316,7 @@ async function act(a,id='',el){
  case 'mode':sheet('Response mode',modeList.map(m=>btn('setmode',m===state.mode?'check':'circle',m,m)).join(''));break;
  case 'setmode':state.mode=id;await meta();hide();refresh();break;
  case 'tools':toolsMenu();break;
- case 'mention':sheet('Ask a bot',listBots('ask'));break;
+ case 'mention':sheet('Ask a bot',listBots('ask')+(Object.keys(names).length?'':btn('newBot','plus','Create bot','','primary')));break;
  case 'ask':mention=id;hide();$('#prompt').focus();break;
  case 'pick':tool=id;hide();$('#prompt').focus();break;
  case 'untag':if(id==='mention')mention='';else if(id==='tool')tool='';else files.splice(+id,1);break;

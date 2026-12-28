@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NemotronChat — Launch Script
+OpenChat — Launch Script
 Run this to start the server: python run.py
 """
 
@@ -95,7 +95,7 @@ def main():
     print(f"""
 +==================================================+
 |                                                  |
-|   NemotronChat -- AI Assistant                   |
+|   OpenChat -- AI Assistant                       |
 |   Powered by NVIDIA Nemotron                     |
 |                                                  |
 |   URL: {base_url}                      |

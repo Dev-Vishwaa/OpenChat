@@ -52,9 +52,12 @@ class AndroidCompanion(unittest.TestCase):
                 return "failed" if failure else "Status: ok"
             if command[0]=="reverse":return ""
             self.fail("Unexpected command")
-        with patch.object(client,"adb",usb),patch.object(client,"ready_server",return_value="local"), \
+        with tempfile.TemporaryDirectory() as tools, \
+                patch.object(client,"ADB",fake_adb:=Path(tools)/"adb.exe"), \
+                patch.object(client,"adb",usb),patch.object(client,"ready_server",return_value="local"), \
                 patch.object(client.local_session,"launch_url",return_value="http://127.0.0.1:8000/login#launch="+payload), \
                 contextlib.redirect_stdout(io.StringIO()) as output:
+            fake_adb.write_bytes(b"")
             client.connect(disconnect)
             self.assertNotIn(payload,output.getvalue())
 

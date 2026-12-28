@@ -2,8 +2,6 @@
 setlocal
 cd /d "%~dp0"
 set "PYTHONUTF8=1"
-set "TEMP=%CD%"
-set "TMP=%CD%"
 if exist ".venv\Scripts\python.exe" (
     ".venv\Scripts\python.exe" -B android\connect.py
 ) else (

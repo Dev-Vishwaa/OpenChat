@@ -1402,7 +1402,7 @@ async def process_message(content: str, conversation_id: str, websocket, mode: s
                 metrics["context"] = dict(context_stats)
                 messages[-1]["metrics"] = metrics
                 turn = next(i for i,m in enumerate(messages) if m is prompt_message)
-                if specialist and specialist.name.casefold()=="patent searcher" and not continuing:
+                if not continuing:
                     messages[-1]["content"] = answer_checks.evidence_chart(clean_content, messages[-1]["content"])
                 messages[-1]["content"] = answer_checks.repair_citations(messages[turn:-1], messages[-1]["content"])
                 messages[-1]["content"], changes = answer_checks.correct(messages[turn:-1], messages[-1]["content"])

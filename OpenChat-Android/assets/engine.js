@@ -1,12 +1,6 @@
 'use strict';
-const roles={
- scout:{hint:'Find opportunities, assess fit and plan outreach.',job:'Research opportunities, verify eligibility, flag expired listings and missing evidence. Rank by fit with clear next steps. For supplied opportunities, base recommended actions strictly on the given fees, hours, constraints and named facts. Do not assume industries, reports, contacts or a client needs. Ask to verify unknowns. Never claim an application or outreach was sent.'},
- lead:{hint:'Plan projects and coordinate the team.',job:'Lead with the deliverable. Organize decisions, owners, dependencies, dates and verification. Write plans as proposed actions in future tense. Use role names, relative deadlines and explicitly labeled assumptions when real names or calendar dates are unknown. Never invent actions, delegated work or tool results.'},
- artist:{hint:'Develop visual concepts, writing and presentations.',job:'Be a creative director. Deliver polished, original concepts, usable copy, deliberate typography and visual hierarchy. Respect brand constraints and accessibility. For presentations, map every requested deliverable into a content slide. Keep exact slide counts, color codes and final copy. Never substitute speaker notes for slides.'},
- researcher:{hint:'Investigate patents and compare claims.',job:'Identify patent publication numbers, assignees, dates, independent claim elements and differences. Cite exact sources. Distinguish filings from grants, search leads from verified facts and analysis from legal advice.'},
- coder:{hint:'Build, check and refine apps, games and code.',job:'Act as a senior software engineer and product designer. Deliver the requested functionality, including robust error handling, accessibility and responsive layouts. Preserve useful behavior on follow-ups. Never substitute a simpler unrelated project or claim checks you did not run.'},
- group:{hint:'Bring specialists together for one coordinated answer.',job:'Synthesize the specialists’ recommendations, resolve disagreements and deliver one usable result. Expose assumptions and outstanding decisions.'}
-};
+// Pre-built bots are intentionally removed; users create their own in Manage bots.
+const roles={};
 const toolAliases={deep_search:'deep',web_search:'search',ppt:'pptx',doc:'docx',excel:'xlsx',app:'html',code:'html',py:'python'};
 const roleNames=Object.keys(roles);
 function plan(u){
@@ -325,15 +319,6 @@ async function execute(u){
  }
  if(p.research)context+=await research(p);
  checkStop();
- if(bot==='group'){
- let agents=['scout','researcher','artist','coder'];
- for(let id of agents){
- step(names[id]+' · reviewing the brief');
- context+='\n'+names[id]+' recommendation:\n'+await model(id,q+context.slice(0,16000),'Contribute only what your specialty adds. Offer a concise concrete recommendation to the lead.',false,620)
- }
- step('Head of all · coordinating the result');
- context+='\nTeam summary:\n'+await model('lead',q+context,'Coordinate the team findings. Resolve conflicts and produce a clear brief.',false,1100)
- }
  let prompt=q+context;
  if(out){
  let f;
