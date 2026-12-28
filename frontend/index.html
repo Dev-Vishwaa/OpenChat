@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="gray">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenChat — AI Assistant</title>
+    <link rel="icon" type="image/svg+xml" href="themes/gray.svg">
+    <script src="interface.js?v=6"></script>
+    <meta name="description" content="AI-powered chat assistant with web search, document generation, code execution, and more.">
+    <link rel="stylesheet" href="styles.css?v=29">
+    <link rel="stylesheet" href="workspace.css?v=3">
+    <link rel="stylesheet" href="projects.css?v=1">
+    <link rel="stylesheet" href="runtime.css?v=6">
+    <link rel="stylesheet" href="interface.css?v=8">
+    <link rel="stylesheet" href="navigation.css?v=5">
+    <link rel="stylesheet" href="bots.css?v=8">
+    <link rel="stylesheet" href="mascots/avatars.css?v=4">
+    <link rel="stylesheet" href="themes.css?v=1">
+    <link rel="stylesheet" href="vendor/highlight/styles/github-dark.min.css">
+    <script src="vendor/highlight/highlight.min.js"></script>
+    <script src="vendor/purify.min.js"></script>
+    <script src="vendor/marked.min.js"></script>
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <script src="vendor/katex/katex.min.js"></script>
+    <script src="vendor/katex/contrib/auto-render.min.js"></script>
+</head>
+<body>
+
+<!-- 1. SVG Icon Spritesheet -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m13 6-1 .1H6a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-6"/><path d="m10 14 1-4 7.1-7.1a2.12 2.12 0 0 1 3 3L14 13z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11-8 8a5.5 5.5 0 0 1-8-8l8-8a3.75 3.75 0 0 1 5.3 5.3l-8 8a2 2 0 0 1-2.8-2.8l7.5-7.4"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3"/></symbol>
+  <symbol id="i-research" viewBox="0 0 24 24"><path d="M10 3h4M12 3v5M8 4h8v4H8zM5 17h6M4 21h16M10 8v5a2 2 0 0 0 4 0V8M16 9a6 6 0 0 1 0 12"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 16v-4m4 4V8m4 8v-6"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    <circle cx="12" cy="12" r="2.7" fill="currentColor" stroke="none"/>
+    <path d="M12 3.6v3.2M12 17.2v3.2M4.5 7.8l2.9 1.7M16.6 14.5l2.9 1.7M19.5 7.8l-2.9 1.7M7.4 14.5l-2.9 1.7"/>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="i-mention" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/><circle cx="15" cy="8" r="2.3"/><circle cx="9" cy="16" r="2.3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v9M6.4 5.9a9 9 0 1 0 11.2 0"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 4v6h-6"/><path d="M21 10a9 9 0 1 0-2.4 8.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 18.5l5-5 3.5 3.5 3-3 3.5 3.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L4 12l4.5 5M15.5 7L20 12l-4.5 5"/></symbol>
+  <symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-1 3-2.5 3C4 12 5 13.5 5 15v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5 1 3 2.5 3-1.5 0-2.5 1.5-2.5 3v2c0 2-1 3-3 3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16M15.5 4v16"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<!-- 2. Ambient Canvas -->
+<canvas id="core"></canvas>
+
+<!-- 3. Grain Overlay -->
+<div class="grain"></div>
+
+<!-- 4. Generation Progress Bar -->
+<div class="genbar" id="genbar"><i></i></div>
+
+<!-- 5. Dropzone -->
+<div class="dropzone" id="dropzone">
+  <div class="dz-inner">
+    <svg class="icon"><use href="#i-up"/></svg>
+    <div>Attach files to this chat</div>
+    <div class="dz-sub">Documents, spreadsheets, images and text</div>
+  </div>
+</div>
+
+<!-- 6. Sidebar Overlay -->
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+<!-- 7. Sidebar Drawer -->
+<aside id="sidebar" class="sidebar" aria-label="Conversation history">
+    <div class="sidebar-header">
+        <span class="side-brand"><span class="theme-mark"><img src="themes/gray.svg" alt=""></span>OpenChat</span>
+        <button type="button" id="toggleSidebar" class="icon-btn" aria-controls="sidebarContent" aria-expanded="true" aria-label="Collapse sidebar" title="Collapse sidebar">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="3.5" width="19" height="17" rx="3"/>
+                <path d="M9 4v16"/>
+                <path class="panel-chevron" d="m16.5 9-3 3 3 3"/>
+            </svg>
+        </button>
+        <button id="closeSidebar" class="icon-btn" title="Close sidebar"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="sidebarContent" class="sidebar-content">
+        <button id="newChatBtn" class="new-chat-btn"><svg class="icon"><use href="#i-edit"/></svg><span>New chat</span></button>
+        <div class="bots-heading">
+        <button id="botsButton" class="new-chat-btn" type="button" aria-haspopup="dialog" aria-controls="botWorkspace" title="Open Bots workspace and settings" hidden>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V3H9M9 12v2m6-2v2M4 12H2m18 0h2"/>
+            </svg><span>Bots</span>
+        </button>
+        <button id="toggleBotList" class="icon-btn" type="button" aria-label="Collapse bot list" aria-expanded="true" aria-controls="botList" hidden>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        </div>
+        <nav id="botList" aria-label="Bot conversations" hidden></nav>
+        <label class="find-chats"><svg class="icon"><use href="#i-search"/></svg><input type="search" id="findChats" maxlength="160" placeholder="Search chats" aria-label="Search chats" title="Search chats and messages"><kbd>Ctrl K</kbd></label>
+        <div id="commands" aria-label="Quick commands" role="group" hidden></div>
+        <div class="project-row">
+          <select id="chatScope" aria-label="Filter chats by project"><option value="">All chats</option></select>
+          <button id="projectsButton" class="icon-btn" type="button" title="Projects and memory" aria-label="Projects and memory">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 13h6m-3-3v6"/></svg>
+          </button>
+        </div>
+        <div id="conversationsList" class="conversations-list"></div>
+        <details class="usage-panel">
+          <summary>
+            <span class="usage-title">Daily usage <small>UTC</small></span>
+            <span id="usageSummary">Loading…</span>
+          </summary>
+          <p id="usageRequests">Loading…</p>
+          <p id="usageTokens"></p>
+        </details>
+    </div>
+</aside>
+
+<dialog id="projectsDialog" class="oc-dialog" aria-labelledby="projectTitle">
+  <form id="projectForm">
+    <div class="row"><h2 id="projectTitle">Projects and memory</h2><button type="button" class="icon-btn" id="closeProjects" aria-label="Close projects"><svg class="icon"><use href="#i-x"/></svg></button></div>
+    <label>Project or memory<select id="projectChoice"></select></label>
+    <div id="organizeChat" hidden>
+      <label><input type="checkbox" id="pinChat">Pin to top</label>
+      <label><input type="checkbox" id="archiveChat">Archive this chat</label>
+    </div>
+    <div id="projectDetails">
+      <label>Project name<input id="projectName" maxlength="80" placeholder="Saturday workshops"></label>
+      <label>Instructions<textarea id="projectInstructions" rows="3" maxlength="2000" placeholder="Use plain English and show costs in euros."></textarea></label>
+    </div>
+    <div id="memoryDetails">
+      <label><span id="notesLabel">Project notes</span><textarea id="referenceNotes" maxlength="8000" rows="5" placeholder="Add preferences, facts or reference material."></textarea></label>
+      <label><input type="checkbox" id="includeContext">Include in AI requests</label>
+      <label><input type="checkbox" id="shareWithBots">Also include in specialist requests in OpenChat</label>
+      <p>Enabled context is sent to the responding model. Project notes apply only to chats in that project. Specialists can see this chat’s messages even when notes are off.</p>
+    </div>
+    <p role="alert" id="projectError"></p>
+    <div class="actions"><button type="button" id="removeProject">Remove project</button><button type="submit" id="saveProject">Save</button></div>
+  </form>
+</dialog>
+<!-- App layout wrapper for main and artifacts side by side -->
+<div class="app-layout">
+
+  <!-- Main content wrapper -->
+  <div class="main-content-wrapper" id="chatPane">
+    <!-- 8. Header -->
+    <header>
+      <button class="icon-btn" id="openSidebar" aria-controls="sidebar" aria-expanded="false" title="Open sidebar"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <div class="brand"><span id="threadTitle" class="brand-name">New conversation</span></div>
+      <button type="button" id="taskToggle" popovertarget="taskPanel" title="Current task" hidden>Task</button>
+      <section id="taskPanel" popover="auto" aria-label="Task details">
+        <div class="task-heading"><strong id="taskPhase"></strong><button type="button" aria-label="Close task details" popovertarget="taskPanel" popovertargetaction="hide">×</button></div>
+        <div id="taskCounters"></div>
+        <p id="taskForecast" hidden></p>
+        <ol id="taskSteps"></ol>
+      </section>
+      <div class="telemetry">
+        <span class="t-dot" id="statusDot" data-status="connecting" aria-hidden="true"></span>
+        <span id="statusText" role="status">Connecting</span>
+      </div>
+      <button type="button" class="icon-btn" id="openBrowser" aria-controls="previewModal" aria-expanded="false" aria-label="Open browser" title="Open side browser">
+        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="settingsButton" popovertarget="settingsPanel"
+              aria-label="Runtime settings" title="Runtime settings" aria-controls="settingsPanel">
+        <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="powerButton" popovertarget="powerPanel"
+              aria-label="Power controls" title="Stop all tasks or shut down OpenChat" aria-controls="powerPanel">
+        <svg class="icon" aria-hidden="true"><use href="#i-power"/></svg>
+      </button>
+      <section id="powerPanel" popover="auto" aria-label="Power controls">
+        <button type="button" id="stopAllTasks" aria-labelledby="stopAllLabel" aria-describedby="stopAllHelp">
+          <svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg>
+          <span><strong id="stopAllLabel">Stop all tasks</strong>
+          <small id="stopAllHelp">Cancel replies, uploads and voice in every tab. Keep OpenChat running.</small></span>
+        </button>
+        <button type="button" id="shutdownServer" aria-labelledby="shutdownLabel" aria-describedby="shutdownHelp">
+          <svg class="icon" aria-hidden="true"><use href="#i-power"/></svg>
+          <span><strong id="shutdownLabel">Shut down OpenChat</strong>
+          <small id="shutdownHelp">Stop all tasks and the local server. Saved chats and files stay on this device.</small></span>
+        </button>
+      </section>
+      <section id="settingsPanel" popover="auto" aria-labelledby="settingsTitle">
+        <div class="settings-row">
+          <h2 id="settingsTitle">Runtime settings</h2>
+          <button class="icon-btn" type="button" popovertarget="settingsPanel" popovertargetaction="hide"
+                  aria-label="Close settings"><svg class="icon"><use href="#i-x"/></svg></button>
+        </div>
+        <section class="settings-section">
+          <h3 id="themeTitle">Theme</h3>
+          <fieldset id="theme" aria-labelledby="themeTitle">
+            <label data-theme="gray">
+              <input type="radio" name="palette" value="gray" checked>
+              <span class="theme-mark" aria-hidden="true"></span>Gray
+            </label>
+            <label data-theme="blue-pink">
+              <input type="radio" name="palette" value="blue-pink">
+              <span class="theme-mark" aria-hidden="true"></span>Blue &amp; Pink
+            </label>
+            <label data-theme="blue-turquoise">
+              <input type="radio" name="palette" value="blue-turquoise">
+              <span class="theme-mark" aria-hidden="true"></span>Blue &amp; Turquoise
+            </label>
+            <label data-theme="orange-amber">
+              <input type="radio" name="palette" value="orange-amber">
+              <span class="theme-mark" aria-hidden="true"></span>Orange &amp; Amber
+            </label>
+          </fieldset>
+        </section>
+        <section class="settings-section">
+          <h3>Chat model</h3>
+          <div class="settings-row">
+            <label for="chatProvider">Model</label>
+            <select id="chatProvider">
+              <option value="default">Server default</option>
+              <option value="lightning">Nemotron Lightning</option>
+              <option value="ultra">Nemotron Ultra</option>
+              <option value="gemini">Google Gemini</option>
+            </select>
+          </div>
+          <div id="runtimeModel">Checking model…</div>
+          <div class="settings-row"><span>Connection</span><span id="runtimeKey">Checking…</span></div>
+          <a id="addRuntimeKey" href="/runtime-key" target="_blank" rel="noopener noreferrer" hidden>Add a temporary key ↗</a>
+          <div class="settings-row">
+            <span id="runtimeStatus" role="status"></span>
+            <button type="button" id="checkRuntime" title="Check local configuration without contacting NVIDIA">Check server</button>
+          </div>
+        </section>
+        <section class="settings-section">
+          <h3>Generation</h3>
+          <div class="settings-row">
+            <label for="autoTeam">Auto-select specialists</label>
+            <input type="checkbox" id="autoTeam" checked>
+          </div>
+          <p>Match clear tasks to bots using the current model. Type @ to choose bots and use their models. Multiple specialists review in parallel and the lead delivers one reply.</p>
+          <div class="settings-row">
+            <label for="runtimeMode">Mode</label>
+            <select id="runtimeMode"><option>Fast</option><option>Balanced</option><option>Precise</option></select>
+          </div>
+          <p id="modeLimits"></p>
+          <div class="settings-row">
+            <label for="temperature">Temperature</label>
+            <button type="button" id="defaultTemperature">Use default</button>
+            <output id="temperatureValue" for="temperature"></output>
+          </div>
+          <input id="temperature" type="range" min="0" max="1" step="0.05" disabled>
+          <p>Lower values give more consistent replies.</p>
+        </section>
+        <section class="settings-section">
+          <h3>Voice</h3>
+          <label class="settings-row">Dictation language<select id="dictationLanguage"><option value="">Device default</option></select></label>
+          <label class="settings-row">Automatic punctuation<input id="voicePunctuation" type="checkbox" role="switch" checked></label>
+          <label class="settings-row">Pause before sending<select id="voicePause"><option value="850">Short · 0.85s</option><option value="1300" selected>Normal · 1.3s</option><option value="2300">Long · 2.3s</option></select></label>
+          <label class="settings-row">Speaking speed<select id="voiceRate"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select></label>
+          <label class="settings-row">Speak to interrupt<input type="checkbox" role="switch" id="voiceOverlap"></label>
+          <p>Optional for this session. Keeps the mic on during playback. Use headphones to reduce false interruptions.</p>
+          <button type="button" id="startVoice">Start hands-free voice chat</button>
+          <p>Voice chat sends transcribed turns to NVIDIA after a pause and reads replies aloud. Audio stays local. Press Esc to end. The regular mic only fills your draft.</p>
+        </section>
+        <section class="settings-section">
+          <h3>Display</h3>
+          <label class="settings-row">Text size<select id="fontSize"><option value="13">Small</option><option value="14" selected>Default</option><option value="16">Large</option><option value="18">Extra large</option></select></label>
+          <label class="settings-row">Chat width<select id="chatWidth"><option value="620">Narrow</option><option value="740" selected>Standard</option><option value="930">Wide</option></select></label>
+          <label class="settings-row">Sidebar width<select id="railWidth"><option value="220">Slim</option><option value="250" selected>Standard</option><option value="310">Wide</option></select></label>
+          <label class="settings-row">Message spacing<select id="density"><option value="compact">Compact</option><option value="normal" selected>Default</option><option value="relaxed">Relaxed</option></select></label>
+          <label class="settings-row">Accent<select id="accent"><option value="blue">Blue</option><option value="teal">Teal</option><option value="violet">Violet</option><option value="gray">Graphite</option></select></label>
+          <label class="settings-row">Show tool activity<input type="checkbox" role="switch" id="showActivity"></label>
+          <label class="settings-row">Collapse when finished<input type="checkbox" role="switch" id="collapseActivity"></label>
+          <details class="shortcuts"><summary>Keyboard shortcuts</summary>
+            <p>Ctrl K · Search chats and commands<br>Alt N · New chat<br>Alt B · Toggle sidebar<br>Alt , · Settings<br>Esc · Stop voice or dismiss menus</p>
+          </details>
+          <label class="settings-row">Ambient background<input type="checkbox" role="switch" id="ambientBackground"></label>
+        </section>
+        <div class="settings-row settings-foot">
+          <span id="preferenceStatus">Saved in this browser</span>
+          <button type="button" id="resetSettings">Reset defaults</button>
+        </div>
+      </section>
+    </header>
+
+    <!-- 9. Main Stage -->
+    <main id="stage">
+
+      <div id="thread"></div>
+    </main>
+
+    <nav id="turnMap" aria-label="Jump to a turn" hidden>
+      <div id="turnTicks"></div>
+      <div id="turnPeek" hidden>
+        <button id="jumpToTurn" type="button">
+          <strong id="turnPrompt"></strong>
+          <span id="turnAnswer"></span>
+        </button>
+        <button id="markTurn" type="button" class="icon-btn" aria-label="Bookmark turn" aria-pressed="false" title="Bookmark turn">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4z"/></svg>
+        </button>
+      </div>
+    </nav>
+    
+
+    <!-- 11. Floating Dock -->
+    <div class="dock-wrap">
+      <div class="dock-zone">
+        <h1 id="greetingTitle" class="greeting-title"></h1>
+        <button class="jump-btn hidden" id="jump" aria-label="Scroll to bottom" title="Scroll to bottom">
+          <svg class="icon" ><use href="#i-chev"/></svg>
+        </button>
+        <div class="dock" id="dock">
+          <span class="dock-edge"></span>
+          <div id="slash-commands-menu"></div>
+          <div id="teamMenu" role="listbox" aria-label="Choose a specialist" hidden></div>
+          <div class="chips" id="chips"></div>
+          <div id="artifactChip" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+            <span id="artifactLabel"></span>
+            <button type="button" id="removeArtifact" aria-label="Detach file" title="Detach file"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <div id="voiceSession" hidden>
+            <span role="status" id="voiceState"></span>
+            <button id="voiceInterrupt" type="button" hidden>Interrupt</button>
+            <button id="endVoice" type="button">End voice chat</button>
+          </div>
+          <div id="voicePanel" hidden>
+            <meter id="voiceLevel" min="0" max="1" value="0" aria-label="Microphone level"></meter>
+            <span id="voiceStatus" role="status"></span>
+            <button class="icon-btn" type="button" id="cancelVoice" aria-label="Discard dictation" title="Discard dictation"><svg class="icon"><use href="#i-x"/></svg></button>
+          </div>
+          <textarea id="input" rows="1" aria-label="Message" placeholder="Ask anything"></textarea>
+          <div id="formattedInput" role="textbox" contenteditable="true" aria-label="Formatted message" aria-multiline="true" hidden></div>
+          <div class="dock-main">
+            <div class="plus-wrap">
+              <button id="plusMenuBtn" aria-controls="plusMenu" aria-expanded="false" class="icon-btn" title="More options">
+                <svg class="icon"><use href="#i-plus"/></svg>
+              </button>
+              <div id="plusMenu" class="mode-menu">
+                <button type="button" class="mode-item menu-item" data-action="upload"><svg class="icon"><use href="#i-clip"/></svg>Attach a file</button>
+                <button type="button" class="mode-item menu-item" data-cmd="/deepsearch "><svg class="icon"><use href="#i-search"/></svg>Deep research</button>
+                <button type="button" class="mode-item menu-item" data-cmd="/pdf "><svg class="icon"><use href="#i-file"/></svg>Create a PDF</button>
+                <button type="button" class="mode-item menu-item" data-cmd="/excel "><svg class="icon"><use href="#i-grid"/></svg>Create a spreadsheet</button>
+              </div>
+            </div>
+            <button id="teamPick" class="icon-btn" type="button" aria-controls="teamMenu" aria-expanded="false" title="Mention a bot" aria-label="Mention a bot"><svg class="icon" aria-hidden="true"><use href="#i-mention"/></svg></button>
+            <button id="editMarkdown" type="button" title="Edit as Markdown" hidden><svg class="icon"><use href="#i-code"/></svg>Markdown</button>
+            <div class="dock-spacer"></div>
+            <div class="mode-selector-wrapper">
+              <button class="mode-chip" id="modeSelector" aria-controls="modeMenu" aria-expanded="false">
+                <span class="mc-dot" id="mcDot"></span><span id="modeText">Balanced</span><svg class="icon"><use href="#i-chev"/></svg>
+              </button>
+              <div class="mode-menu" id="modeMenu">
+                <button type="button" class="mode-item menu-item active" data-mode="balanced">
+                  <span>Balanced</span>
+                  <svg class="icon check-icon"><use href="#i-check"/></svg>
+                </button>
+                <button type="button" class="mode-item menu-item" data-mode="fast">
+                  <span>Fast</span>
+                  <svg class="icon check-icon hidden"><use href="#i-check"/></svg>
+                </button>
+                <button type="button" class="mode-item menu-item" data-mode="precise">
+                  <span>Precise</span>
+                  <svg class="icon check-icon hidden"><use href="#i-check"/></svg>
+                </button>
+              </div>
+            </div>
+            <button id="micBtn" type="button" class="icon-btn mic-btn" title="Dictate" aria-label="Dictate" aria-pressed="false">
+              <svg class="icon i-mic"><use href="#i-mic"/></svg>
+              <svg class="icon i-confirm"><use href="#i-check"/></svg>
+            </button>
+            <button class="send" id="btnSend" aria-label="Send">
+              <svg class="icon i-up"><use href="#i-up"/></svg>
+              <svg class="icon i-stop fill"><use href="#i-stop"/></svg>
+            </button>
+            <input type="file" id="fileInput" hidden multiple>
+          </div>
+        </div>
+        <div class="quick-actions" aria-label="Start a task">
+          <button type="button" data-prefill="/search "><svg class="icon"><use href="#i-search"/></svg>Search the web</button>
+          <button type="button" data-prefill="/deepsearch "><svg class="icon"><use href="#i-research"/></svg>Deep search</button>
+          <button type="button" data-prefill="/doc "><svg class="icon"><use href="#i-file"/></svg>Create a document</button>
+          <button type="button" data-attach><svg class="icon"><use href="#i-clip"/></svg>Attach a file</button>
+        </div>
+        <div id="selectionTools" role="toolbar" aria-label="Selected text" hidden>
+    <button data-prompt="Explain this passage">Explain</button>
+    <button data-prompt="Rewrite this passage for clarity">Rewrite</button>
+    <button data-prompt="Translate this passage">Translate</button>
+    <button data-prompt="/search">Search</button>
+</div>
+      </div>
+    </div>
+  </div> <!-- End main-content-wrapper -->
+
+  <!-- 13. Universal Preview Modal -->
+  <div id="previewModal" class="preview-modal" role="region" aria-labelledby="previewModalName">
+      <div class="preview-modal-backdrop" id="previewModalBackdrop"></div>
+      <div id="previewSplitter" class="preview-splitter" role="separator" tabindex="0"
+           aria-orientation="vertical" aria-controls="previewModalBody chatPane"
+           aria-label="Resize file preview" aria-valuenow="44"
+           title="Drag or use ← → to resize. Double-click or press Enter to reset."></div>
+      <div class="preview-modal-dialog">
+          <div class="preview-modal-header">
+              <div class="preview-modal-title">
+                  <span id="previewModalIcon" class="preview-icon"></span>
+                  <span id="previewModalName" class="preview-name">File Preview</span>
+              </div>
+              <form id="browserToolbar" hidden>
+                  <button type="button" id="browserBack" class="icon-btn" title="Back" aria-label="Back"><svg class="icon"><use href="#i-arrow"/></svg></button>
+                  <button type="button" id="browserForward" class="icon-btn" title="Forward" aria-label="Forward"><svg class="icon"><use href="#i-arrow"/></svg></button>
+                  <button type="button" id="browserReload" class="icon-btn" title="Reload" aria-label="Reload"><svg class="icon"><use href="#i-refresh"/></svg></button>
+                  <input id="browserAddress" type="text" inputmode="url" enterkeyhint="go" aria-label="Web address" placeholder="Enter a web address" spellcheck="false" autocomplete="off" maxlength="4096" required>
+                  <div id="browserZoom" role="group" aria-label="Website zoom">
+                      <button type="button" id="browserZoomOut" title="Zoom out" aria-label="Zoom website out"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+                      <button type="button" id="browserZoomReset" title="Reset website zoom to 100%" aria-label="Reset website zoom to 100%" aria-live="polite">100%</button>
+                      <button type="button" id="browserZoomIn" title="Zoom in" aria-label="Zoom website in"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                  </div>
+                  <a id="browserExternal" class="icon-btn" title="Open in Brave" aria-label="Open in Brave" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#i-external"/></svg></a>
+              </form>
+              <div class="preview-modal-actions">
+                  <button type="button" id="askArtifact" title="Ask about this file" hidden>Ask</button>
+                  <button type="button" id="editArtifact" hidden>Edit</button>
+                  <button id="downloadModalBtn" class="icon-btn" title="Download">
+                      <svg class="icon"><use href="#i-down"/></svg>
+                  </button>
+                  <button id="closeModalBtn" class="icon-btn" title="Close">
+                      <svg class="icon"><use href="#i-x"/></svg>
+                  </button>
+              </div>
+          </div>
+          <section id="browserSurface" aria-label="Brave browser" hidden>
+              <canvas id="browserViewport" tabindex="0" aria-label="Interactive web page" hidden></canvas>
+              <div id="browserNotice" role="status"></div>
+          </section>
+          <section id="workspace" aria-label="File editor" hidden></section>
+          <div id="previewModalBody" class="preview-modal-body">
+              <!-- Content injected here -->
+          </div>
+      </div>
+  </div>
+
+</div> <!-- End app-layout -->
+
+<dialog id="shutdownNotice" aria-labelledby="shutdownTitle">
+  <svg class="icon" aria-hidden="true"><use href="#i-power"/></svg>
+  <h2 id="shutdownTitle">OpenChat stopped</h2>
+  <p>Run <strong>start.bat</strong> to reopen OpenChat. You can close this tab.</p>
+  <button type="button" id="reconnectServer">Reconnect</button>
+  <span role="status" id="reconnectStatus"></span>
+</dialog>
+
+<!-- 12. Toast Container -->
+<div id="toasts" aria-live="polite"></div>
+
+<!-- 14. Scripts -->
+<dialog id="botWorkspace" aria-label="Bots">
+    <div class="bots-bar">
+        <button id="backToChat" type="button"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>OpenChat</button>
+        <strong>Bots</strong>
+        <button id="retryBots" type="button" hidden>Retry</button>
+    </div>
+    <div id="botsStatus" role="status">Opening bots…</div>
+    <iframe id="botsFrame" title="Bot workspace" referrerpolicy="no-referrer" allow="microphone; clipboard-read; clipboard-write; fullscreen" hidden></iframe>
+</dialog>
+<script src="runtime.js?v=3"></script>
+<script src="activity.js?v=7"></script>
+<script src="task.js?v=4"></script>
+<script src="office-preview.js?v=1"></script>
+<script src="clipboard.js?v=3"></script>
+<script src="dictation.js?v=4"></script>
+<script src="voice.js?v=2"></script>
+<script src="workspace.js?v=6"></script>
+<script src="projects.js?v=2"></script>
+<script src="power.js?v=1"></script>
+<script src="browser.js?v=4"></script>
+<script src="turn-map.js?v=1"></script>
+<script src="citations.js?v=2"></script>
+<link rel="stylesheet" href="team.css?v=3">
+<script src="team.js?v=3"></script>
+<script src="bots.js?v=7"></script>
+<script src="app.js?v=52"></script>
+  <script src="/core.js"></script>
+</body>
+</html>

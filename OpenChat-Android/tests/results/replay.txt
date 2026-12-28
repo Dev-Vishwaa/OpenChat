@@ -1,0 +1,8 @@
+{'width': 390, 'actions': 8, 'checks': 11, 'faults': ['Initial board is out of sync with Reset.']}
+{'width': 390, 'actions': 8, 'checks': 11, 'faults': []}
+{'width': 390, 'actions': 8, 'checks': 11, 'faults': []}
+{'width': 390, 'actions': 8, 'checks': 11, 'faults': ['Initial board is out of sync with Reset.']}
+{'width': 390, 'actions': 8, 'checks': 11, 'faults': ['Clipped button reset', 'Reset label is wider than the button content box.']}
+{'width': 390, 'actions': 8, 'checks': 11, 'faults': []}
+PASS button padding and label bounds, original game repaired
+PASS first-move regression, local reset fix and replay

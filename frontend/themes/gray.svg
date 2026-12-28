@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="117 74 270 270">
+  <title>OpenChat · Silver</title>
+  <defs>
+    <linearGradient id="arc" x1=".12" y1=".84" x2=".83" y2=".08">
+      <stop stop-color="#88919f"/>
+      <stop offset=".46" stop-color="#cfd7df"/>
+      <stop offset=".78" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#cbd1d9"/>
+    </linearGradient>
+    <linearGradient id="return" x1=".2" y1="1" x2="1" y2=".1">
+      <stop stop-color="#88919f"/>
+      <stop offset=".5" stop-color="#dfe4eb"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1=".8" x2=".9" y2=".2">
+      <stop stop-color="#fff"/>
+      <stop offset=".44" stop-color="#b3becc"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <radialGradient id="star" cx=".34" cy=".2" r=".86">
+      <stop stop-color="#fff"/>
+      <stop offset=".46" stop-color="#eef1f7"/>
+      <stop offset="1" stop-color="#a3afbe"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#arc)" d="M309 92.7C272 73 226 76 189 100C134 136 110 214 150 274Q163 259 181.6 248.6C136 177 209 89 294.4 116Q297 102 309 92.7Z"/>
+  <path fill="url(#return)" d="M348.8 164Q358 161 364.8 153.5C410 246 337 343 248 338Q207 336 176 305L176 302L216 280L216 283C281 324 371 262 348.8 164Z"/>
+  <path fill="url(#orbit)" d="M332 165C296 224 238 235 189 259C153 277 130 300 124 321Q121 332 134 326C213 287 316 230 332 165Z"/>
+  <circle fill="url(#star)" cx="337.5" cy="124" r="25.7"/>
+</svg>

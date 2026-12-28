@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    nodejs tesseract-ocr poppler-utils libmagic1 && rm -rf /var/lib/apt/lists/*
+RUN pip install --no-cache-dir python-docx python-pptx openpyxl xlrd pandas tabulate \
+    pdfplumber pytesseract pdf2image Pillow python-magic
+RUN useradd -m sandboxuser && mkdir /workspace && chown sandboxuser /workspace
+WORKDIR /workspace
+USER sandboxuser
+CMD ["tail","-f","/dev/null"]

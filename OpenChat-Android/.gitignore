@@ -1,0 +1,6 @@
+.tools/
+.build/
+.signing/
+*.idsig
+tests/results/private/
+__pycache__/

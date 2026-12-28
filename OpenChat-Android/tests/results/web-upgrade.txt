@@ -1,0 +1,9 @@
+Existing upgrade fixture true
+Google returned 0
+DuckDuckGo IOException DuckDuckGo unavailable (HTTP 202).
+Brave web returned 7
+Perseverance (rover) - Wikipedia
+en.wikipedia.org · 20000 chars
+Perseverance Rover Location Map - NASA Science
+science.nasa.gov · 3572 chars
+

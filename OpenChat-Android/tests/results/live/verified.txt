@@ -1,0 +1,87 @@
+[('Beacon', 1200, 12, 100, 'Send availability confirmation and request deposit'), ('Cedar', 1600, 20, 80, 'Confirm project scope and request briefing materials'), ('Atlas', 1800, 24, 75, 'Submit proposal with availability for 24-hour engagement')]
+PASS scout nvidia/nemotron-3.5-lightning-30b-a3b 3078 ms scout.xlsx
+2 pages Harbor Launch Plan
+2026-12-26 01
+Harbor Launch Plan
+Four-Week Neighborhood Library Reopening
+01    Weekly Milestones and Role Assignments
+The Harbor Launch Coordinator owns overall timeline integrity and daily stand-ups. On D-28 t rm public computers are
+powered on, internet is functional and reservation system is accepting logins. Ensure every
+service desk has staff present, cash drawers are balanced and the new collection is shelved and
+labeled. Test the community announcement system and confirm the flyer distribution list is
+active.
+Budget ['5,000', '4,000', '3,000', '12,000']
+PASS lead nvidia/nemotron-3.5-lightning-30b-a3b 12753 ms lead.pdf
+
+
+2026-12-26
+1 / 5
+After Rain
+A collection of tactile ceramics for the mindful home
+
+
+
+
+After Rain
+2 / 5
+Visual Concept: Post-Storm Serenity
+
+Soft, diffused light
+
+Organic, imperfect forms
+
+Matte glazes with subtle variation
+
+Inspired by the calm after a downpour
+
+
+After Rain
+3 / 5
+Color Palette
+
+
+
+
+#F2E8DC
+
+#6B8E23
+
+#4A4A4A
+
+
+After Rain
+4 / 5
+Product Photo Direction
+
+Close-up texture shots
+
+Natural daylight setting
+
+Minimal props: raw wood, linen
+
+No retouching of glaze imperfections
+
+
+After Rain
+5 / 5
+Launch Caption & CTA
+
+Find calm in the curve.
+
+Shop the collection →
+PASS artist nvidia/nemotron-3.5-lightning-30b-a3b 4658 ms artist.pptx
+Battery Recovery Evidence
+Comparison of electrolyte design records in published patent abstracts
+01   Triazine-based additive with fluoroethyl carbonate
+Patent [1] KR20120018569 (2012) describes an electrolyte for a lithium secondary battery that includes a non-aqueous organic solvent and an additive containing a triazine-based compound in chemical formula 1, combined with a fluoroethyl carbonate. The triazine additive is present in 0.1-5 weight% based on  do not establish priority, filing dates, or grant status. The abstracts are isolated data points; chemical identities (e.g., exact triazine substitution, perfluoroalkyl chain length, borate anion structure) require access to full specification texts, which are not provided in this index. Conflicting or overlapping evidence cannot be resolved without claims, examples, or comparative data beyond the abstract summaries.
+IDs ['KR20120018569', 'KR20120019229', 'US2012009480', 'US2012028093', 'WO2011087205', 'WO2012049780'] out of 7 compared
+PASS researcher nvidia/nemotron-3.5-lightning-30b-a3b 41550 ms researcher.docx
+Reviewing request
+Creating App or game
+Testing interactions in Android WebView · 390 px
+Repairing the game and retesting
+Testing interactions in Android WebView · 390 px
+Passed 8 actions and 11 assertions · 390 px
+Testing interactions in Android WebView · 1024 px
+Passed 8 actions and 11 assertions · 1026 px
+PASS coder nvidia/nemotron-3.5-lightning-30b-a3b 37153 ms coder.html

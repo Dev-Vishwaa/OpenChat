@@ -1,0 +1,46 @@
+/* Shared with the embedded Bots workspace and the theme previews. */
+:is([data-theme=gray],[data-oc-theme=gray]) {
+  --theme-mark:url("themes/gray.svg");
+  --sky:#242424;
+  --wave:linear-gradient(90deg,#4f5661,#b2bbc5,#e7e9ef);
+}
+:is([data-theme=blue-pink],[data-oc-theme=blue-pink]) {
+  --theme-mark:url("themes/OpenChat-Blue-Pink.png");
+  --sky:radial-gradient(ellipse at 66% 76%,#30106f 0%,transparent 65%),
+    linear-gradient(135deg,#010729,#0b0939 64%,#2f0b49);
+  --wave:linear-gradient(100deg,#0065ff,#038aff 17%,#6f5cff 45%,#e141ff 69%,#ff29ae 95%);
+  --edge:linear-gradient(100deg,#229cff,#935bff 48%,#ff33cb 96%);
+  --ink:linear-gradient(115deg,#080c28,#170c32);
+  --highlight:#ce66ff; --link-color:#d3b5ff; --message:#462d79;
+  --panel:#06081c; --bg:#0a0b24; --panel2:#191a36; --hover:#25234a;
+}
+:is([data-theme=blue-turquoise],[data-oc-theme=blue-turquoise]) {
+  --theme-mark:url("themes/OpenChat-Blue-Turquoise.png");
+  --sky:radial-gradient(ellipse at 84% 42%,#002340,transparent 75%),
+    linear-gradient(150deg,#010818,#001133 65%,#003349);
+  --wave:linear-gradient(100deg,#001ccf,#0049ff 22%,#00aeff 54%,#00efd5 86%,#00f9c4);
+  --edge:linear-gradient(105deg,#008fff,#00d3ff 53%,#00ffcc);
+  --ink:linear-gradient(115deg,#030f26,#041329);
+  --highlight:#00bfff; --link-color:#6ae4ff; --message:#0b4467;
+  --panel:#040a18; --bg:#051124; --panel2:#0e213a; --hover:#14314e;
+}
+:is([data-theme=orange-amber],[data-oc-theme=orange-amber]) {
+  --theme-mark:url("themes/OpenChat-Orange.png");
+  --sky:radial-gradient(ellipse at 72% 74%,#2f1005,transparent 69%),
+    linear-gradient(150deg,#0a0606,#190b07 70%,#381807);
+  --wave:linear-gradient(103deg,#c51300,#ff4200 30%,#ff7b00 64%,#ffb000);
+  --edge:linear-gradient(105deg,#ff4300,#ff7a00 50%,#ffc000);
+  --ink:linear-gradient(115deg,#140c0a,#21120d);
+  --highlight:#ff7828; --link-color:#ffc483; --message:#703516;
+  --panel:#0c090a; --bg:#160d0a; --panel2:#281b16; --hover:#3b261c;
+}
+
+/* The original 504px lockups include a wordmark. Expose just the 270px
+   symbol at (117,74), using the silver emblem as its transparent outline. */
+.theme-mark {
+  display:block; width:25px; height:25px; flex:none;
+  background:var(--theme-mark) center 31.624% / 186.667% no-repeat;
+  mask:url("themes/gray.svg") center / contain no-repeat;
+}
+label[data-theme=gray] .theme-mark,
+html[data-oc-theme=gray] .theme-mark {background-size:contain; background-position:center; mask:none}

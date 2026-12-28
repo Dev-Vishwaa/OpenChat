@@ -1,0 +1,73 @@
+/* The printed sheet is 210 x 297 mm. The text box is 174 x 260 mm. */
+@page {
+  @top-center {content:"BOOK_TITLE";font:italic 9pt Georgia,serif;color:#716148}
+  @bottom-right {content:none}
+  @bottom-center {content:counter(page);font:10pt Georgia,serif;color:#716148}
+}
+@page:first { @top-center {content:none} @bottom-center {content:none} }
+body.bound-volume {--size:12pt;--line-height:1.58;--gold:#ddbb75;--display:Georgia,"Times New Roman",serif;
+  color:#27292a;font-family:Georgia,"Times New Roman",serif}
+body.bound-volume::before {display:none}
+body.bound-volume.print-atelier {--ink:#162f3b;--accent:#855129;--light:#f9f3e5;--line:#cbaf7c}
+body.bound-volume.print-editorial {--ink:#173f44;--accent:#88512b;--light:#f7f1e4;--line:#c6ae80}
+.binding {padding:5mm;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--ink) 91%,white),var(--ink) 70%);
+  color:var(--gold);break-after:page;break-inside:avoid}
+.binding-frame {border:1.1mm double currentColor;outline:.25mm solid currentColor;outline-offset:2mm;
+  min-height:246mm;padding:12mm 7mm;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8mm;text-align:center}
+.binding-kicker,.bound-volume .chapter-no,.bound-volume .book-end {font:600 9pt/1.4 Georgia,serif;
+  letter-spacing:2.5pt;text-transform:uppercase;text-align:center}
+.bound-volume .binding .print-title {font:normal 33pt/1.12 var(--display);width:100%;color:#fff5dc;
+  text-transform:uppercase;letter-spacing:.35pt;text-wrap:balance;background:none;border:none;margin:0;padding:0}
+.bound-volume .binding .print-title-long {font-size:23pt}
+.binding .book-subtitle {font:italic 14pt/1.3 Georgia,serif;margin:0;max-width:130mm;color:#f7e7c4}
+.binding-frame .book-seal {width:86mm;height:86mm}
+.binding-frame img {width:99mm;height:99mm;object-fit:cover;outline:.28mm solid currentColor;
+  outline-offset:1.6mm;border:.3mm solid currentColor}
+.binding-rule {width:32mm;border-top:.9mm double currentColor}
+.bound-volume .book-contents {padding:10mm 14mm 5mm;margin:0 auto 10mm}
+.book-contents.full-contents {break-after:page;margin-bottom:0}
+.bound-volume .half-title {text-wrap:balance;text-align:center;color:var(--ink);font:24pt/1.24 var(--display);
+  margin:3mm 0 7mm;letter-spacing:.45pt;text-transform:uppercase}
+.bound-volume .book-dedication {font:italic 12pt/1.5 Georgia,serif;text-align:center;margin:0 auto 10mm;max-width:106mm}
+.bound-volume .book-contents h2 {border-block:1mm double var(--line);text-align:center;padding:4mm;
+  color:var(--accent);font:normal 12pt Georgia,serif;letter-spacing:2pt;text-transform:uppercase;margin:10mm 0 4mm}
+.book-contents ol {list-style:none;padding:0;margin:0}
+.book-contents .toc-line {padding:0;border-bottom:.2mm solid var(--line);margin:0}
+.book-contents .toc-link {display:flex;gap:6mm;color:var(--ink);align-items:baseline;
+  padding:3.4mm 1mm;text-decoration:none;font-size:12pt;line-height:1.4}
+.book-contents .toc-no {font:italic 11pt Georgia,serif;color:var(--accent);min-width:7mm}
+.bound-volume .book-chapter {width:150mm;max-width:100%;margin:0 auto;break-before:auto}
+.bound-volume .chapter-no {padding-top:10mm;margin:0 auto 3mm;color:var(--accent);break-after:avoid}
+.bound-volume .chapter-no::before,.bound-volume .chapter-no::after {content:"";display:inline-block;
+  vertical-align:middle;border-top:.7mm double var(--line);width:13mm;margin:0 4mm}
+.bound-volume .book-chapter h2 {font:normal 23pt/1.2 var(--display);text-align:center;
+  margin:0 0 7mm;border:none;padding:0;letter-spacing:-.2pt;break-after:avoid}
+.bound-volume .book-chapter h3 {font:600 13pt/1.3 var(--display);color:var(--accent)}
+.bound-volume .book-chapter p {margin:0 0 1.5mm;orphans:3;widows:3}
+.bound-volume .book-chapter p+p {text-indent:6mm}
+.bound-volume .book-chapter>h2+p::first-letter {float:left;font:normal 34pt/.95 Georgia,serif;
+  color:var(--accent);padding-right:1.6mm}
+.chapter-plate {margin:7mm auto;text-align:center;break-inside:avoid}
+.chapter-plate img {display:block;width:auto;height:auto;max-width:110mm;max-height:103mm;
+  object-fit:contain;margin:0 auto;padding:1mm;border:.25mm solid var(--line)}
+.chapter-plate figcaption {margin:4mm 0 0;color:var(--accent);font:italic 10pt/1.4 Georgia,serif}
+.bound-volume .book-chapter :is(blockquote,aside) {border:0;border-block:.8mm double var(--line);
+  padding:6mm 8mm;background:var(--light);margin:6mm 0;break-inside:avoid}
+.bound-volume .book-chapter :is(aside,blockquote)>:first-child {margin-top:0}
+.bound-volume .book-chapter .insert-letter {font:italic 13pt/1.5 "Palatino Linotype",Georgia,serif}
+.bound-volume .book-chapter .insert-journal {border-inline-start:1mm solid var(--line);background:#faf6eb}
+.bound-volume .book-chapter .insert-clipping {border-block:1mm double var(--ink);background:none;
+  font:12pt/1.45 "Times New Roman",serif}
+.bound-volume .book-chapter .insert-clipping h3 {text-align:center;text-transform:uppercase;color:var(--ink)}
+.insert-map .route-plate {display:block;width:100%;height:auto;color:var(--ink);margin:3mm auto}
+.insert-map li::marker {font-variant-numeric:tabular-nums}
+.insert-map .route-note {font:italic 10pt Georgia,serif;color:var(--accent)}
+.bound-volume .book-chapter caption {font:italic 11pt Georgia,serif;color:var(--accent);padding-bottom:2mm}
+.book-end {margin:9mm auto;color:var(--accent);break-before:avoid}
+body.bound-volume.finish-chapter .book-chapter:last-of-type {break-before:page}
+body.bound-volume.reading {--size:12.2pt;--line-height:1.52}
+body.bound-volume.reading .book-chapter {width:154mm}
+body.bound-volume.compact {--size:11.6pt;--line-height:1.5}
+body.bound-volume.relaxed {--size:12.6pt;--line-height:1.62}
+body.bound-volume.relaxed .book-chapter {width:146mm}

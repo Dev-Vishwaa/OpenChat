@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.openchat.mobile" android:versionCode="4" android:versionName="1.3.0">
+  <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36"/>
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <queries>
+    <package android:name="com.brave.browser"/>
+    <intent><action android:name="android.speech.action.RECOGNIZE_SPEECH"/></intent>
+    <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
+  </queries>
+  <application android:label="OpenChat" android:icon="@mipmap/openchat" android:roundIcon="@mipmap/openchat" android:allowBackup="false" android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.NoActionBar">
+    <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize"
+      android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden|uiMode">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+    </activity>
+  </application>
+</manifest>

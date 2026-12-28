@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit Switch</title>
+  <style>
+    :root {
+      --bg: #0a0a1e;
+      --card: #12122a;
+      --accent: #ff6b35;
+      --light: #fff0e5;
+      --muted: #6b6b80;
+      --gap: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--gap);
+      max-width: 240px;
+      width: 100%;
+    }
+
+    .btn {
+      width: 72px;
+      height: 72px;
+      border: none;
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--light);
+      font-size: 2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.08s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: #1a1a33;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn.lit {
+      background: var(--accent);
+      color: #111;
+      box-shadow: 0 0 20px rgba(255, 107, 53, 0.4);
+    }
+
+    .btn.unlit {
+      background: var(--card);
+      color: var(--light);
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      align-items: center;
+    }
+
+    .btn-reset {
+      padding: 10px 20px;
+      background: #e85d04;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-reset:hover {
+      background: #ff7845;
+    }
+
+    .move-counter {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-right: 16px;
+    }
+
+    .win-message {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #111;
+      padding: 12px 24px;
+      border-radius: 24px;
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .win-message.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media (max-width: 400px) {
+      .grid {
+        max-width: 180px;
+      }
+      .btn {
+        width: 56px;
+        height: 56px;
+        font-size: 1.5rem;
+      }
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-reset {
+        width: 100%;
+      }
+      .move-counter {
+        margin-right: 0;
+        margin-bottom: 8px;
+      }
+    }
+
+    @media (pointer: coarse) {
+      .btn {
+        min-height: 48px;
+        min-width: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Orbit Switch</h1>
+  <p class="subtitle">Tap lanterns to toggle themselves and their neighbors</p>
+  
+  <div class="grid" id="grid"></div>
+  
+  <div class="controls">
+    <span class="move-counter" id="moves">0 moves</span>
+    <button class="btn-reset" id="reset">Reset</button>
+  </div>
+  
+  <p class="win-message" id="win">You win!</p>
+
+  <script>
+    // Initial state: four corners lit, rest unlit
+    const initialState = [true, false, true, false, false, false, true, false, true];
+    let state = [...initialState];
+    let moves = 0;
+
+    // Render function - sets aria-pressed and text from state
+    function render() {
+      const grid = document.getElementById('grid');
+      const buttons = Array.from(grid.children);
+      
+      buttons.forEach((btn, i) => {
+        // Set aria-pressed from state (never toggleAttribute)
+        btn.setAttribute('aria-pressed', String(Boolean(state[i])));
+        
+        // Update visual class and text
+        if (state[i]) {
+          btn.classList.add('lit');
+          btn.classList.remove('unlit');
+          btn.textContent = '☀';
+        } else {
+          btn.classList.add('unlit');
+          btn.classList.remove('lit');
+          btn.textContent = '🌑';
+        }
+      });
+    }
+
+    // Initialize grid
+    function initGrid() {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      
+      for (let i = 0; i < 9; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'btn unlit';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.textContent = '🌑';
+        btn.dataset.index = i;
+        grid.appendChild(btn);
+      }
+    }
+
+    // Toggle a cell and its horizontal/vertical neighbors
+    function toggleCell(i) {
+      // Toggle self
+      state[i] = !state[i];
+      
+      // Toggle left neighbor
+      if (i % 3 > 0) state[i - 1] = !state[i - 1];
+      
+      // Toggle right neighbor
+      if (i % 3 < 2) state[i + 1] = !state[i + 1];
+      
+      // Toggle top neighbor
+      if (i >= 3) state[i - 3] = !state[i - 3];
+      
+      // Toggle bottom neighbor
+      if (i < 6) state[i + 3] = !state[i + 3];
+    }
+
+    // Check win condition - all lit
+    function checkWin() {
+      return state.every(cell => cell === true);
+    }
+
+    // Handle button click
+    function handleClick(e) {
+      const idx = parseInt(e.target.dataset.index);
+      if (isNaN(idx)) return;
+      
+      toggleCell(idx);
+      moves++;
+      document.getElementById('moves').textContent = `${moves} move${moves !== 1 ? 's' : ''}`;
+      render();
+      
+      if (checkWin()) {
+        document.getElementById('win').classList.add('visible');
+      }
+    }
+
+    // Handle keyboard input - numbers 1-9 in reading order
+    function handleKeyDown(e) {
+      if (e.key >= '1' && e.key <= '9') {
+        const idx = parseInt(e.key) - 1; // 1-based to 0-based
+        toggleCell(idx);
+        moves++;
+        document.getElementById('moves').textContent = `${moves} move${moves !== 1 ? 's' : ''}`;
+        render();
+        
+        if (checkWin()) {
+          document.getElementById('win').classList.add('visible');
+        }
+      }
+    }
+
+    // Reset game to initial state
+    function resetGame() {
+      state = [...initialState];
+      moves = 0;
+      document.getElementById('moves').textContent = `${moves} move${moves !== 1 ? 's' : ''}`;
+      render();
+      document.getElementById('win').classList.remove('visible');
+    }
+
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      initGrid();
+      render();
+      
+      // Click handlers for grid buttons
+      const grid = document.getElementById('grid');
+      const buttons = Array.from(grid.children);
+      
+      buttons.forEach(btn => {
+        btn.addEventListener('click', handleClick);
+      });
+      
+      // Reset button
+      document.getElementById('reset').addEventListener('click', resetGame);
+      
+      // Keyboard handler
+      document.addEventListener('keydown', handleKeyDown);
+    });
+  </script>
+</body>
+</html>

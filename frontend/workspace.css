@@ -1,0 +1,30 @@
+#editArtifact,.ws-bar button,.ws-bar select {background:var(--panel);font:500 12px var(--sans);color:var(--txt);border:1px solid var(--line2);border-radius:8px;padding:6px 10px;cursor:pointer;max-width:140px}
+#editArtifact:hover,.ws-bar button:hover,.ws-bar button[aria-pressed=true]{background:var(--hover)}
+#workspace {display:flex;flex-direction:column;flex:1;min-height:0}
+.ws-instruction{flex:1 1 260px;min-width:0;background:var(--panel);border:1px solid var(--line2);
+    color:var(--txt);padding:7px 10px;border-radius:8px;font:13px var(--sans)}
+.ws-instruction:focus-visible{outline:2px solid var(--dim);outline-offset:1px}
+.ws-bar {display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.ws-bar .ws-save {background:#e9e9e9;color:#161616}
+.ws-bar .ws-save:hover {background:white}
+.ws-bar button:disabled {opacity:.45;cursor:default}
+.ws-content {display:flex;flex-direction:column;flex:1;min-height:0}
+.ws-fields,.ws-compare {flex:1;min-height:0;overflow:auto;padding:14px;overscroll-behavior:contain}
+.ws-compare {border-top:1px solid var(--line2)}
+.ws-compare pre {margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:6px;font:13px/1.5 var(--mono)}
+.ws-compare .old {background:#442928;color:#ffd6cd}
+.ws-compare .new {background:#173d32;color:#ceffdf}
+.ws-compare:has(iframe) {padding:0}
+.ws-compare iframe {width:100%;height:100%;background:white;border:0}
+.ws-fields label,.ws-compare small {display:block;margin:6px 0 13px}
+.ws-fields small,.ws-compare small,.ws-status {font:12px var(--sans);color:var(--dim)}
+.ws-fields textarea {display:block;width:100%;border:1px solid var(--line2);background:var(--panel);color:var(--txt);font:14px/1.55 var(--sans);margin:5px 0 0;padding:9px;border-radius:7px;resize:vertical;min-height:42px;field-sizing:content}
+.ws-fields textarea:read-only {opacity:.66}
+.ws-fields.sheet-editor {display:grid;grid-auto-columns:minmax(146px,1fr);align-content:start;gap:5px}
+.ws-fields.sheet-editor label {margin:0}
+.ws-fields.sheet-editor small {display:block;padding:2px 4px;font:11px var(--mono)}
+.ws-fields.sheet-editor textarea {margin:0;min-height:36px;font-size:13px;resize:none}
+.ws-fields.sheet-editor label[style*="grid-row: 1;"] textarea {font-weight:600;color:var(--acc2)}
+.ws-fields.source-editor label,.ws-fields.source-editor textarea {height:100%;margin:0}
+.ws-fields.source-editor textarea {font:13px/1.58 var(--mono);tab-size:4;resize:none;field-sizing:fixed;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}
+@media(max-width:799px){.ws-bar{gap:4px;padding:8px}.ws-bar select,.ws-bar button{padding:7px 8px;max-width:110px}}

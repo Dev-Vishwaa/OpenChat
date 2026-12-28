@@ -1,0 +1,83 @@
+{
+  "brief": "When and where did the NASA Perseverance rover land on Mars?",
+  "elapsedMs": 9239,
+  "error": "",
+  "evidenceChecks": {
+    "date": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "site": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "filename": "",
+  "files": 0,
+  "id": "search",
+  "mode": "search",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "onlyNvidia": true,
+  "provider": "nvidia",
+  "renderedCitations": 10,
+  "reply": "NASA's Perseverance rover landed on Mars on February 18, 2021, in Jezero Crater. [1][2][3][4] The exact landing coordinates are 18°26′49″N 77°24′07″E (18.447°N, 77.402°E). [4] The landing occurred at approximately 20:55 UTC. [4] The rover's primary mission is to seek signs of ancient life and collect samples for future return to Earth. [1][2][3][4]",
+  "sources": [
+    {
+      "age": "2024-04-18T18:54:19-04:00",
+      "provider": "Brave web",
+      "read": true,
+      "title": "Perseverance Rover Location Map - NASA Science",
+      "url": "https://science.nasa.gov/mission/mars-2020-perseverance/location-map/"
+    },
+    {
+      "age": "",
+      "provider": "Brave web",
+      "read": true,
+      "title": "Perseverance Rover | NASA Mars Mission Facts & Video",
+      "url": "https://www.rmg.co.uk/stories/space-astronomy/mars-nasa-rover-perseverance-facts-dates"
+    },
+    {
+      "age": "",
+      "provider": "Brave web",
+      "read": true,
+      "title": "NASA’s Perseverance rover has just landed on Mars | National Geographic",
+      "url": "https://www.nationalgeographic.com/science/article/nasa-perseverance-rover-has-just-landed-on-mars"
+    },
+    {
+      "age": "",
+      "provider": "Brave web",
+      "read": true,
+      "title": "Perseverance (rover) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
+    }
+  ],
+  "steps": [
+    "Reviewing request",
+    "Searching Google · When and where did the NASA Perseverance rover land on Mars?",
+    "Google · 0 results",
+    "Searching DuckDuckGo · When and where did the NASA Perseverance rover land on Mars?",
+    "DuckDuckGo unavailable",
+    "Searching Brave web · When and where did the NASA Perseverance rover land on Mars?",
+    "Brave web · 7 results",
+    "Opening source pages",
+    "Read page · www.rmg.co.uk · Perseverance Rover | NASA Mars Mission Facts & Video",
+    "Read page · www.nationalgeographic.com · NASA’s Perseverance rover has just landed on Mars | National Geographic",
+    "Read page · science.nasa.gov · Perseverance Rover Location Map - NASA Science",
+    "Read page · en.wikipedia.org · Perseverance (rover) - Wikipedia",
+    "Read 4 of 4 pages",
+    "Comparing 4 sources",
+    "OpenChat · generating response",
+    "Checking citation references"
+  ],
+  "usage": {
+    "requests": 1,
+    "tokens": 3890,
+    "tools": 7
+  },
+  "type": "complete",
+  "release": "5f82048671d85bc098a6aff40300a336ee9897e4e4c3ef9dff250fbe5f022c45"
+}

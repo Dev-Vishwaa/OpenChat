@@ -1,0 +1,2 @@
+@highlightjs/cdn-assets 11.11.1
+sha512-VEPdHzwelZ12hEX18BHduqxMZGolcUsrbeokHYxOUIm8X2+M7nx5QPtPeQgRxR9XjhdLv4/7DD5BWOlSrJ3k7Q==

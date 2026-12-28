@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+  <!-- Alpha mask shared by the full canvas and the theme swatches. -->
+  <defs>
+    <path id="wave" d="M-300 780C60 787 170 950 399 894S700 836 874 741S1080 664 1300 605V1400H-300Z"/>
+    <filter id="halo" x="-30%" y="-75%" width="160%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="104"/>
+    </filter>
+    <filter id="edge" x="-20%" y="-30%" width="140%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="27"/>
+    </filter>
+  </defs>
+  <g stroke="white" fill="white">
+    <use href="#wave" stroke-width="145" opacity=".78" filter="url(#halo)"/>
+    <use href="#wave" stroke-width="76" fill="none" filter="url(#edge)"/>
+  </g>
+</svg>

@@ -1,0 +1,144 @@
+/* Standalone Android layout. The phone and the wide-screen drawer use the same colors. */
+#startup {display:none}
+.starting>nav,.starting>main {visibility:hidden}
+body.starting #startup {
+  display:flex; position:fixed; inset:0; flex-direction:column; align-items:center; justify-content:center;
+  gap:17px; text-align:center; padding:22px; background:#191919; color:#c6ccd7;
+}
+#startup .theme-mark {width:66px;height:66px}
+body[data-theme=gray] .theme-mark:not(#appearance *) {
+  background-position:center; background-size:contain; mask:none;
+}
+header .theme-mark {margin:0 6px}
+.light header .theme-mark {filter:brightness(.5)}
+body[data-theme]:not([data-theme=gray]) {
+  --side:var(--panel); --sheet:var(--panel2); --card:var(--panel2);
+  --accent:var(--link-color); --text:#f6f6fc; --sub:#c3c5d5;
+  --line:#ffffff22; --blue:var(--message);
+}
+body[data-theme=gray] {--edge:linear-gradient(90deg,#2767ce,#2767ce)}
+body[data-theme]:not([data-theme=gray]) main {isolation:isolate}
+body.empty.ambient:not([data-theme=gray]) main {background:var(--sky)}
+body.ambient:not([data-theme=gray]) main::before,#appearance label::before {
+  content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+  background:linear-gradient(transparent 90%,#04021e41),var(--wave);
+  mask:url("themes/ribbon.svg") center / 100% 100% no-repeat;
+  filter:saturate(1.28);
+}
+body:not(.empty) main::before {opacity:.12}
+body:not([data-theme=gray]) .bubble {background:var(--message)}
+body:not([data-theme=gray]) [data-act=new] svg {color:var(--highlight)}
+body:not([data-theme=gray]) #compose {
+  border:2px solid transparent;
+  background:var(--ink) padding-box,var(--edge) border-box;
+  box-shadow:0 9px 25px #0003;
+}
+body:not([data-theme=gray]) #compose:focus-within {box-shadow:0 0 0 3px #ffffff1c}
+body:not([data-theme=gray]) #send {background:var(--edge)}
+#send svg {stroke-width:2.35; filter:drop-shadow(0 1px 1px #0004)}
+#send[aria-label=Stop] {background:var(--text); color:var(--bg)}
+#send[aria-label=Stop] svg {fill:currentColor;width:15px}
+textarea::placeholder {color:var(--sub)}
+main>header {flex:none}
+#title .cut {min-width:0}
+.mobile-brand {display:none}
+@media(max-width:840px){
+  #title:has(.mobile-brand) {padding-inline:5px}
+  #title .mobile-brand {display:flex;align-items:center;gap:7px;font-size:16px;letter-spacing:-.4px}
+  #title .mobile-brand .theme-mark {margin:0;width:23px;height:23px}
+  .mobile-brand + .cut {display:none}
+}
+@media(max-width:319px){#title .mobile-brand {font-size:0;gap:0}}
+#bots time {flex:none}
+#bots .grow {overflow:hidden}
+body.empty article,body.empty #end {display:none!important}
+body.empty #foot {margin-block:auto;min-height:0;overflow-y:auto;padding-block:10px max(7vh,24px)}
+.welcome {padding:0 12px 20px;overflow-wrap:anywhere}
+.welcome h1 {font-weight:620;letter-spacing:-.7px;margin:0}
+.welcome p {margin:10px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.welcome p:empty {display:none}
+.welcome .oc-mascot {margin-bottom:5px}
+#quickStart {margin:16px auto 0}
+#quickStart .setup {margin-top:12px}
+#quickStart button {font-size:13px;min-height:39px;line-height:1.2;padding:9px 12px;gap:7px}
+body:not([data-theme=gray]) #quickStart button {
+  border-color:#ffffff35; background:color-mix(in srgb,var(--panel) 73%,transparent);
+}
+body:not([data-theme=gray]) #quickStart button:active {background:var(--hover)}
+@media(max-width:640px){
+  #quickStart .chips {display:grid;margin:auto;max-width:320px;grid-template-columns:1fr 1fr}
+  #quickStart .chips button {padding-inline:6px;white-space:nowrap}
+  #prompt {max-height:24dvh}
+  .welcome h1 {font-size:clamp(23px,6.7vw,29px)}
+}
+@media(max-width:359px){
+  #mode {gap:2px;padding-inline:3px}
+  #compose {padding-inline:5px}
+  #compose .row {gap:0}
+  #quickStart .chips button {font-size:12px;gap:5px}
+}
+@media(min-width:841px){
+  body.empty .welcome h1 {font-size:clamp(28px,3.4vw,37px)}
+  body.empty #compose {padding:14px 12px 10px;border-radius:26px}
+  body.empty .welcome {padding-bottom:30px}
+}
+/* Keep the active editor reachable above the on-screen keyboard. */
+@media(max-height:600px){
+  body.empty #foot {padding-block:10px}
+  .welcome .oc-mascot,.welcome p {display:none}
+}
+@media(max-height:490px){
+  body.empty #foot {margin-bottom:0}
+  body.empty #foot:focus-within :is(.welcome,#quickStart) {display:none}
+}
+.log {font-variant-numeric:tabular-nums}
+.log summary {padding-block:8px;min-height:38px}
+.log .step {display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:6px;align-items:baseline;padding-block:3px}
+.log .step small {font-size:12px;white-space:nowrap}
+.log .elapsed {margin-left:3px;white-space:nowrap}
+.log .step:not(.bad,.working)>span:first-child {color:var(--accent)}
+.log .step.working>span:first-child {font-weight:900}
+#appearance {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;
+  border:none; padding:0; margin:14px 0 6px;min-width:0;
+}
+#appearance legend {font-weight:650; margin-bottom:10px}
+#appearance label {
+  position:relative; isolation:isolate; overflow:hidden; cursor:pointer; border-radius:14px;
+  display:flex; flex-direction:column; align-items:flex-start; gap:5px;
+  margin:0; padding:11px 12px 25px; line-height:1.3; font-size:13px; font-weight:550;
+  background:var(--sky); color:white; box-shadow:inset 0 0 0 1px #80808066;
+}
+#appearance label::before {inset:2px;border-radius:12px}
+#appearance [data-theme=gray]::before {opacity:.45}
+#appearance input {
+  appearance:none; position:absolute; top:11px; right:11px; width:18px; height:18px;
+  border-radius:50%; border:1px solid #ffffff8a; background:#0003;
+  padding:0; margin:0; cursor:pointer;
+}
+#appearance input:checked {background:white;border-color:white}
+#appearance input:checked::after {
+  content:""; display:block; width:4px; height:9px; margin:2px 5px;
+  border:solid #111; border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+#appearance label:has(:checked) {box-shadow:inset 0 0 0 2px white,0 0 0 1px #777}
+#appearance label:has(:focus-visible) {outline:2px solid var(--accent);outline-offset:2px}
+#appearance :is([data-theme=Light],[data-theme=System]) {
+  padding:13px 12px;flex-direction:row;align-items:center;gap:8px;
+  color:var(--text); background:var(--bg);
+}
+#appearance :is([data-theme=Light],[data-theme=System])::before {content:none}
+#appearance :is([data-theme=Light],[data-theme=System]) .theme-mark {
+  width:15px;height:15px; border:1px solid #888; border-radius:50%;
+  background:white; mask:none;
+}
+#appearance [data-theme=System] .theme-mark {background:linear-gradient(90deg,#fff 50%,#262626 50%)}
+#appearance :is([data-theme=Light],[data-theme=System]) input {top:13px;border-color:#888}
+.ambient-option {display:flex;align-items:center;padding:10px 0 16px;border-bottom:1px solid var(--line);margin:0}
+.ambient-option input {width:18px;height:18px;accent-color:var(--accent)}
+#sheet section {overscroll-behavior:contain}
+#sheet label {overflow-wrap:anywhere}
+#sheet .muted {line-height:1.55;font-size:13px}
+@media(max-width:359px){
+  #appearance label {font-size:12px;padding-inline:8px}
+}

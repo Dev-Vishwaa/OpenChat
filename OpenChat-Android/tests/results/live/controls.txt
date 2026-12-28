@@ -1,0 +1,68 @@
+screen 390 Orbit Switch
+
+Tap lanterns to toggle themselves and their neighbors
+
+☀
+🌑
+☀
+🌑
+🌑
+🌑
+☀
+🌑
+☀
+0 moves
+Reset
+document size [390, 844]
+win Orbit Switch
+
+Tap lanterns to toggle themselves and their neighbors
+
+☀
+☀
+☀
+☀
+☀
+☀
+☀
+☀
+☀
+1 move
+Reset
+
+You win!
+PASS game controls, win state, 9 keyboard moves and replay 390
+screen 1024 Orbit Switch
+
+Tap lanterns to toggle themselves and their neighbors
+
+☀
+🌑
+☀
+🌑
+🌑
+🌑
+☀
+🌑
+☀
+0 moves
+Reset
+document size [1024, 844]
+win Orbit Switch
+
+Tap lanterns to toggle themselves and their neighbors
+
+☀
+☀
+☀
+☀
+☀
+☀
+☀
+☀
+☀
+1 move
+Reset
+
+You win!
+PASS game controls, win state, 9 keyboard moves and replay 1024

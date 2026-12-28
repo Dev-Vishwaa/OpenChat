@@ -1,0 +1,92 @@
+#voiceSession {display:flex;gap:8px;align-items:center;font-size:12px;margin:0 4px 8px}
+#voiceState {flex:1;color:var(--dim)}
+#voiceSession button,#settingsPanel #startVoice {background:var(--panel2);color:var(--txt);border:1px solid var(--line2);padding:7px 10px;border-radius:12px;font:500 12px var(--sans)}
+#voiceSession button:hover,#settingsPanel #startVoice:hover {background:var(--hover)}
+/* Runtime preferences */
+#settingsButton:hover,#settingsButton[aria-expanded=true] {background:var(--panel2);border-color:var(--line2);color:var(--acc2)}
+#settingsPanel {
+  position:fixed;inset:48px 15px auto auto;margin:0;
+  width:min(336px,calc(100vw - 24px));max-height:calc(100dvh - 72px);
+  overflow:auto;overscroll-behavior:contain;padding:14px 18px;
+  color-scheme:dark;color:var(--txt);background:var(--panel);
+  border:1px solid var(--line2);border-radius:16px;
+  box-shadow:0 18px 52px #02050988;font:500 13px/1.45 var(--sans);
+}
+#settingsPanel h2 {font-size:16px;letter-spacing:-.025em}
+#settingsPanel h3 {font:600 10.5px/1.4 var(--sans);letter-spacing:.07em;color:var(--faint);text-transform:uppercase}
+.settings-row {display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:29px}
+.settings-section {border-top:1px solid var(--line);margin-top:12px;padding-top:14px;display:grid;gap:7px}
+.settings-section p,#runtimeStatus,.settings-foot {color:var(--faint);font:12px/1.45 var(--sans)}
+#runtimeModel {
+  border:1px solid var(--line);border-radius:8px;padding:8px 9px;background:var(--bg);
+  color:var(--dim);font:11px/1.5 var(--mono);overflow-wrap:anywhere;
+}
+#runtimeKey {color:#ffbd91;font:500 11px var(--mono)}
+#runtimeKey.ready,#temperatureValue,#addRuntimeKey {color:var(--acc2)}
+#settingsPanel button:not(.icon-btn),#runtimeMode {
+  background:var(--panel2);color:var(--txt);border:1px solid var(--line2);
+  font:500 12px/1.4 var(--sans);padding:5px 9px;border-radius:8px;cursor:pointer
+}
+#settingsPanel button:not(.icon-btn):hover:enabled,#runtimeMode:hover {color:var(--acc2);border-color:var(--dim)}
+#settingsPanel button:disabled {opacity:.5;cursor:default}
+#settingsPanel #defaultTemperature,#settingsPanel #resetSettings {background:none;border:0;color:var(--acc2);padding:4px 0}
+#settingsPanel #defaultTemperature {margin-left:auto}
+#settingsPanel #defaultTemperature:disabled {visibility:hidden}
+#temperatureValue {font:500 12px var(--mono)}
+#temperature {width:100%;accent-color:var(--acc);cursor:pointer}
+#settingsPanel [role="switch"] {
+  appearance:none;width:34px;height:20px;border-radius:20px;cursor:pointer;
+  border:1px solid var(--line2);background:#333;padding:3px;transition:background-color .15s;
+}
+#settingsPanel [role="switch"]::before {
+  content:'';display:block;width:12px;height:12px;border-radius:50%;background:var(--faint);transition:transform .15s
+}
+#settingsPanel [role="switch"]:checked {background:#215ebe;border-color:#387fe5}
+#settingsPanel [role="switch"]:checked::before {background:white;transform:translateX(14px)}
+#settingsPanel label:has(input) {cursor:pointer}
+#settingsPanel label:has(input:disabled) {opacity:.5;cursor:default}
+.settings-foot {padding-top:12px;margin-top:14px;border-top:1px solid var(--line)}
+.plain-background .main-content-wrapper {background:var(--bg)}
+.plain-background .orbit-art,.hide-activity .activity {display:none}
+
+/* Tool activity above the corresponding answer */
+.activity {max-width:100%;margin:0 auto 12px;font:400 12.5px/1.6 var(--sans);color:var(--dim)}
+.activity-summary {
+  display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;
+  width:fit-content;max-width:100%;padding:4px 0;color:var(--dim);font-weight:500;user-select:none;
+}
+.activity-summary::-webkit-details-marker {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  .activity[data-status=running] .activity-star {animation:activity-spin 3.5s linear infinite}
+}
+.activity-summary:hover {color:var(--txt)}
+.activity-summary .icon {width:14px;height:14px}
+.activity-star,.activity[data-status=running] .activity-title {color:var(--acc2)}
+.activity-chevron {color:var(--faint);transition:transform .16s}
+.activity[open] .activity-chevron {transform:rotate(180deg)}
+.activity-warning {color:#ffb598;font-size:11px}
+.activity-warning:empty {display:none}
+.activity-list {display:grid;gap:12px;list-style:none;padding:7px 0 6px}
+.activity-head {display:flex;align-items:center;gap:9px}
+.activity-step {position:relative;min-width:0;overflow-wrap:anywhere}
+.activity-mark {color:var(--acc);text-align:center;flex:0 0 14px;font-weight:600}
+.activity-step[data-status=running] .activity-mark {
+  align-self:center;flex-basis:12px;margin:0 1px;height:12px;border-radius:50%;
+  border:1.5px solid var(--line2);border-top-color:var(--acc);animation:activity-spin .85s linear infinite;
+}
+.activity-step[data-status=running] .activity-action {color:var(--acc2)}
+.activity-step[data-status=failed] .activity-mark,.activity-step[data-status=failed] .activity-action {color:#ffb598}
+.activity-duration {color:var(--faint);font-size:11px;white-space:nowrap}
+.activity-detail {margin:4px 0 0 6px;padding-left:16px;border-left:1px solid var(--line2);color:var(--dim)}
+.activity-result {color:var(--acc2)}
+.activity-subject {color:var(--txt)}
+.activity-step[data-status=stopped] .activity-mark {color:var(--faint)}
+@keyframes activity-spin {to {transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce) {
+  .activity-step[data-status=running] .activity-mark {animation:none}
+}
+@media(max-width:640px) {
+  #settingsPanel {inset:50px 12px auto auto;max-height:calc(100dvh - 62px)}
+  #settingsPanel .settings-row {min-height:34px}
+  .activity {font-size:11.5px}
+}

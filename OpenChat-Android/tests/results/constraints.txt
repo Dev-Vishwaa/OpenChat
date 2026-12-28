@@ -1,0 +1,9 @@
+PASS layout constraints, relative dates, hex codes, patent query limits and source IDs
+PASS budget arithmetic, line count and mitigation insertion
+PASS single-file extraction and rejection of incomplete or ambiguous output
+PASS rate calculation, numeric sorting and row alignment
+PASS source counts, year verification and citation matching
+PASS patent date ranges, repeated years and parenthesized citations
+PASS publication dates, scope and trailing record citations
+PASS DOM attribute repair and unrelated Map writes
+PASS launch dates and unsupplied websites

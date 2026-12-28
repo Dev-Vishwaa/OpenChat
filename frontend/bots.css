@@ -1,0 +1,63 @@
+#botWorkspace {margin:0;padding:0;width:100%;max-width:none;height:100dvh;max-height:none;
+  background:var(--bg);border:0;color:var(--txt);overflow:hidden}
+#botWorkspace[open] {display:flex;flex-direction:column}
+#botWorkspace::backdrop {background:var(--bg)}
+#botWorkspace.bots-mounted:has(#botsFrame:not([hidden])) .bots-bar {display:none}
+.bots-bar {display:flex;align-items:center;gap:12px;height:40px;flex:none;border-bottom:1px solid var(--line);padding:0 10px;background:var(--panel)}
+.bots-bar strong {color:var(--dim);border-left:1px solid var(--line2);padding-left:13px;font-size:12px}
+.bots-bar button {display:inline-flex;gap:4px;align-items:center;border-radius:7px;padding:5px 9px;font-size:13px}
+.bots-bar button:hover {background:var(--hover)}
+#retryBots {margin-left:auto;color:var(--acc2)}
+#botsStatus {margin:auto;color:var(--dim);padding:20px;text-align:center}
+#botsFrame {display:block;flex:1;min-height:0;width:100%;border:none;background:var(--bg)}
+.bots-heading {display:flex;align-items:center;flex:none}
+.bots-heading #botsButton {flex:1;min-width:0}
+#toggleBotList[aria-expanded=false] .icon {transform:rotate(-90deg)}
+#botList {flex:none;min-width:0;margin:1px 0 4px}
+#botList .bot-heading {display:block;margin:9px 8px 4px;color:var(--dim);font:600 11px/1.5 var(--sans);overflow-wrap:anywhere}
+#botList button {display:flex;align-items:center;gap:8px;width:100%;padding:4px 8px;
+  min-height:40px;text-align:left;border-radius:8px;font:500 13px/17px var(--sans);color:var(--txt)}
+#botList button:hover {background:#292929}
+#botList button[aria-current=true] {background:#303030}
+#botList .bot-info {min-width:0;flex:1}
+#botList .bot-line {display:flex;align-items:center;gap:5px}
+#botList .bot-name,#botList .bot-preview {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#botList .bot-name {flex:1;font-weight:600}
+#botList time {flex:none;font:400 10.5px/16px var(--sans);font-variant-numeric:tabular-nums;color:#aeaeae}
+#botList .bot-preview {font:400 11.5px/15px var(--sans);color:#aeaeae}
+#botList [data-unread=true] .bot-preview {font-weight:500;color:#d8d8d8}
+#botList .bot-unread {display:none}
+#botList [data-unread=true] .bot-unread {display:block;flex:none;width:7px;height:7px;background:var(--acc);border-radius:50%}
+#botList [data-busy=true] .bot-preview {font-weight:600;color:var(--acc2)}
+#botList .bot-face,#botList .bot-group {display:block;position:relative;width:32px;height:32px;flex:none}
+#botList .bot-face > * {display:block;width:100%;height:100%}
+#botList .bot-face img {border-radius:50%;object-fit:cover}
+#botList .bot-face .bot-initial,#botList .group-count {display:grid;place-items:center;border-radius:50%;background:#353535;font-weight:600}
+#botList .bot-group > * {position:absolute;width:54%;height:54%}
+#botList .bot-group > :first-child {top:0;left:23%}
+#botList .bot-group > :nth-child(2) {left:0;bottom:0}
+#botList .bot-group > :nth-child(3) {right:0;bottom:0}
+#botList .bot-group[data-pair=true] > * {width:65%;height:65%}
+#botList .bot-group[data-pair=true] > :first-child {left:0}
+#botList .bot-group[data-pair=true] > :nth-child(2) {left:auto;right:0}
+#botList .group-count {border:1px solid #444;background:#282828;font:600 9px/1 var(--sans)}
+.sidebar-content:has(#botList:not([hidden])) {overflow-y:auto;overflow-x:hidden}
+.sidebar-content:has(#botList:not([hidden])) .conversations-list {flex:1 0 82px;min-height:82px}
+@media(pointer:coarse) {
+  #botList button {min-height:44px}
+}
+@media(max-height:699px) {
+  #botList {margin-block:0 2px}
+  #botList button {padding-block:3px}
+  .sidebar-content:has(#botList:not([hidden])) {padding-top:2px}
+  .sidebar-content:has(#botList:not([hidden])) .project-row {margin-block:3px}
+  .sidebar-content:has(#botList:not([hidden])) .conversations-list {flex-basis:70px;min-height:70px}
+}
+/* Direct chat shares OpenChat's navigation. The full Bots dialog keeps its own. */
+#botWorkspace.bot-thread[open] {position:fixed;inset:0;z-index:53}
+body:has(#botWorkspace.bot-thread[open]) .conversation-item.active {background:transparent;color:#d4d4d4}
+body:has(#botWorkspace.bot-thread[open]) .app-layout {visibility:hidden}
+@media(min-width:1040px) {
+  body:not(.sidebar-collapsed) #botWorkspace.bot-thread[open] {left:var(--rail);width:calc(100% - var(--rail))}
+  body.sidebar-collapsed:has(#botWorkspace.bot-thread[open]) .sidebar {visibility:hidden}
+}

@@ -1,0 +1,25 @@
+{
+  "brief": "Make a professional PDF titled Harbor Launch Plan for a four week neighborhood library reopening. Include four sections covering weekly milestones and named role owners, allocation of exactly 12000 USD to 3 budget lines, two risks with concrete mitigations, and a measurable opening day checklist. Name the accountable coordinator and include dates relative to opening day. Use plain English and no Markdown.",
+  "elapsedMs": 12753,
+  "error": "",
+  "filename": "Harbor Launch Plan.pdf",
+  "files": 1,
+  "id": "lead",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "provider": "nvidia",
+  "reply": "Your file is ready.",
+  "sources": [],
+  "steps": [
+    "Reviewing request",
+    "Creating PDF · ledger",
+    "Checking content and assembling PDF"
+  ],
+  "usage": {
+    "requests": 1,
+    "tokens": 772,
+    "tools": 1
+  },
+  "type": "complete",
+  "release": "e089330e27d508422ba105b7d463a31f7c5caf491187ef549471f71fc4f7d892",
+  "sha256": "7609068b5254bcb6d910023ca9f8e9cc1190e7e356c848ed024b60f7c41caf04"
+}

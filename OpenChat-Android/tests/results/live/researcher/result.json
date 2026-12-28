@@ -1,0 +1,81 @@
+{
+  "brief": "Use deep research to compare at least two published patent records on electrolyte design in rechargeable lithium batteries. Make a Word document titled Battery Recovery Evidence. Use exact patent publication identifiers and indexed publication years from the retrieved records. Describe the electrolyte designs, compare differences, and state what cannot be verified from an abstract. Include compact source identifiers and numbered citations for each record used. No legal conclusions.",
+  "elapsedMs": 41550,
+  "error": "",
+  "filename": "Battery Recovery Evidence.docx",
+  "files": 1,
+  "id": "researcher",
+  "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "provider": "nvidia",
+  "reply": "Your file is ready.",
+  "sources": [
+    {
+      "record": "KR20120018569",
+      "title": "KR20120018569 · ELECTROLYTE FOR RECHARGEABLE LITHIUM BATTERY, AND RECHARGEABLE LITHIUM BATTERY INCLUDING THE SAME",
+      "url": "https://europepmc.org/article/PAT/KR20120018569",
+      "year": "2012"
+    },
+    {
+      "record": "US2012009480",
+      "title": "US2012009480 · ELECTROLYTE SOLUTION FOR LITHIUM ION SECONDARY BATTERY, LITHIUM ION SECONDARY BATTERY, FLUOROALKANE DERIVATIVE AND GELLING AGENT",
+      "url": "https://europepmc.org/article/PAT/US2012009480",
+      "year": "2012"
+    },
+    {
+      "record": "US2012028093",
+      "title": "US2012028093 · IONIC CONDUCTIVE SIDE-CHAIN-TYPE POLYMER ELECTROLYTE, PRECURSOR THEREOF, AND LITHIUM SECONDARY BATTERY",
+      "url": "https://europepmc.org/article/PAT/US2012028093",
+      "year": "2012"
+    },
+    {
+      "record": "WO2011087205",
+      "title": "WO2011087205 · NON-AQUEOUS ELECTROLYTE FOR LITHIUM SECONDARY BATTERY AND LITHIUM SECONDARY BATTERY COMPRISING SAME",
+      "url": "https://europepmc.org/article/PAT/WO2011087205",
+      "year": "2011"
+    },
+    {
+      "record": "WO2012049780",
+      "title": "WO2012049780 · IONIC LIQUID, LITHIUM SECONDARY BATTERY ELECTROLYTE COMPRISING THE IONIC LIQUID, AND LITHIUM SECONDARY BATTERY COMPRISING THE ELECTROLYTE",
+      "url": "https://europepmc.org/article/PAT/WO2012049780",
+      "year": "2012"
+    },
+    {
+      "record": "KR20120019229",
+      "title": "KR20120019229 · COMPOSITION FOR POSITIVE ELECTRODE OF RECHARGEABLE LITHIUM BATTERY AND RECHARGEABLE LITHIUM BATTERY INCLUDING THE POSITIVE ELECTRODE",
+      "url": "https://europepmc.org/article/PAT/KR20120019229",
+      "year": "2012"
+    },
+    {
+      "record": "CN1992420",
+      "title": "CN1992420 · Rechargeable lithium battery",
+      "url": "https://europepmc.org/article/PAT/CN1992420",
+      "year": "2007"
+    }
+  ],
+  "steps": [
+    "Reviewing request",
+    "Planning focused searches",
+    "Searching Europe PMC patents · electrolyte lithium battery",
+    "Retrieved 8 patent abstracts",
+    "Searching Europe PMC patents · rechargeable lithium battery",
+    "Retrieved 8 patent abstracts",
+    "Reading abstract · KR20120018569",
+    "Reading abstract · US2012009480",
+    "Reading abstract · US2012028093",
+    "Reading abstract · WO2011087205",
+    "Reading abstract · WO2012049780",
+    "Reading abstract · KR20120019229",
+    "Reading abstract · CN1992420",
+    "Comparing 7 sources",
+    "Creating Word · midnight",
+    "Checking content and assembling DOCX"
+  ],
+  "usage": {
+    "requests": 2,
+    "tokens": 3273,
+    "tools": 3
+  },
+  "type": "complete",
+  "release": "e089330e27d508422ba105b7d463a31f7c5caf491187ef549471f71fc4f7d892",
+  "sha256": "1cb81d36aa28f8ea2bce0581aced0b4b2884bac7762c1bb5f3de8f2ea2d45447"
+}

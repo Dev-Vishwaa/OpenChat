@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+node_modules/
+backend/uploads/
+backend/outputs/
+backend/data/
+backend/generated_apps/
+.venv/
+integrations/rakazo/runtime/
+android/.tools/
+android/.signing/
+android/.release-key/
+android/.build/
+android/.adb/
+*.idsig

@@ -1,0 +1,108 @@
+@import url("theme-palettes.css?v=1");
+
+.side-brand .theme-mark img {width:100%; height:100%; border-radius:0}
+:root[data-theme=gray] .side-brand .theme-mark {background:none; mask:none}
+:root:not([data-theme=gray]) .side-brand img {display:none}
+
+#theme {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px; min-width:0; border:0;
+}
+#theme label {
+  position:relative; isolation:isolate; overflow:hidden;
+  display:flex; flex-direction:column; align-items:flex-start; gap:5px;
+  padding:9px 10px 23px; border-radius:11px; color:white;
+  font-size:12px; line-height:1.25; text-shadow:0 1px 3px #000;
+  background:var(--sky); box-shadow:inset 0 0 0 1px #ffffff26;
+}
+#theme input {
+  appearance:none; position:absolute; top:9px; right:9px;
+  border-radius:50%; width:15px; height:15px; border:1px solid #ffffff78;
+  background:#0002; cursor:pointer;
+}
+#theme input:checked {background:white; border-color:white}
+#theme input:checked::after {
+  content:""; display:block; height:7px; width:3.5px; margin:1.5px 4px;
+  border:solid #111; border-width:0 1.8px 1.8px 0; transform:rotate(45deg);
+}
+#theme label:hover {box-shadow:inset 0 0 0 1px #ffffff88}
+#theme label:has(:checked) {box-shadow:inset 0 0 0 2px white}
+#theme label:has(:focus-visible) {outline:2px solid var(--acc2); outline-offset:2px}
+#theme label::before,
+:root:not([data-theme=gray]) body:not(.plain-background) #chatPane::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(transparent 90%,#04021e41),var(--wave);
+  filter:saturate(1.28);
+  mask:url("themes/ribbon.svg") center / 100% 100% no-repeat;
+}
+#theme label::before {inset:2px; border-radius:9px}
+#theme [data-theme=gray]::before {opacity:.4}
+@media(max-width:335px) {#theme label {padding-inline:7px; font-size:11px}}
+
+/* Preserve the original gray surfaces and its independent accent setting. */
+:root:not([data-theme=gray]) body {
+  --acc:var(--highlight); --acc2:var(--link-color);
+  --bubble:var(--message); --send:var(--edge);
+  --txt:#f6f6fc; --dim:#c8c8d5; --faint:#a3a4b6;
+  --line:color-mix(in srgb,var(--panel),white 12%);
+  --line2:color-mix(in srgb,var(--panel),white 21%);
+  scrollbar-color:var(--line2) transparent;
+}
+:root:not([data-theme=gray]) #chatPane {isolation:isolate; background:var(--bg)}
+:root:not([data-theme=gray]) .chat-empty:not(.plain-background) #chatPane {background:var(--sky)}
+body:not(.chat-empty) #chatPane::before {opacity:.12}
+:root:not([data-theme=gray]) header {background:transparent; border-bottom-color:transparent}
+:root:not([data-theme=gray]) #newChatBtn .icon {color:var(--acc); stroke-width:2.25}
+:root:not([data-theme=gray]) :is(.new-chat-btn,.find-chats,.conversation-item) {color:var(--txt)}
+:root:not([data-theme=gray]) :is(.new-chat-btn:hover,.find-chats:hover,.find-chats:focus-within,
+    .conversation-item:hover,.conversation-item.active,#botList button:hover,#botList [aria-current=true],
+    .mode-item:hover,.slash-item:hover,.slash-item.active,.mode-chip:hover,.dock-main .icon-btn:hover,
+    #plusMenuBtn.active) {background:var(--hover)}
+:root:not([data-theme=gray]) :is(.usage-panel,.file-icon,.codeblock,.msg-body pre) {background:var(--bg)}
+:root:not([data-theme=gray]) :is(.mode-menu,#slash-commands-menu,#teamMenu,#commands,
+    #powerPanel,#taskPanel,.file-card,.cb-head,#settingsPanel select) {
+  background:var(--panel2); border-color:var(--line2);
+}
+:root:not([data-theme=gray]) #settingsPanel [role=switch]:checked {
+  background:var(--message); border-color:var(--acc);
+}
+:root:not([data-theme=gray]) #dock {
+  border:2px solid transparent;
+  background:var(--ink) padding-box,var(--edge) border-box;
+  box-shadow:0 8px 28px #0004;
+}
+:root:not([data-theme=gray]) #dock:focus-within {box-shadow:0 0 0 3px #ffffff20,0 9px 32px #0005}
+:root:not([data-theme=gray]) #input::placeholder {color:#bdbecd}
+:root:not([data-theme=gray]) .send:not(.generating) {
+  color:white; background:var(--edge); filter:drop-shadow(0 2px 4px #0005);
+}
+:root:not([data-theme=gray]) .send .i-up {stroke-width:2.4; filter:drop-shadow(0 1px 1px #0006)}
+:root:not([data-theme=gray]) .send:not(.generating):hover {filter:brightness(1.17)}
+:root:not([data-theme=gray]) .quick-actions button {
+  color:var(--txt); background:color-mix(in srgb,var(--panel) 65%,transparent);
+  border-color:#ffffff30;
+}
+:root:not([data-theme=gray]) .quick-actions .icon {color:var(--acc2)}
+:root:not([data-theme=gray]) .quick-actions button:hover {background:var(--hover); border-color:var(--acc2)}
+@media(min-height:640px) {
+  :root:not([data-theme=gray]) .chat-empty .greeting-title {
+    color:#fff; font-size:clamp(24px,3.5cqw,40px); font-weight:620; letter-spacing:-.025em;
+    margin-bottom:clamp(20px,4dvh,38px); text-shadow:0 2px 12px #0004;
+  }
+  @container(min-width:600px) {
+    :root:not([data-theme=gray]) .chat-empty #dock {padding:16px 13px 12px; border-radius:26px}
+    :root:not([data-theme=gray]) .chat-empty .dock-main {margin-top:12px}
+    :root:not([data-theme=gray]) .chat-empty .dock-wrap {padding-bottom:8dvh}
+  }
+  @container(min-width:800px) {
+    :root:not([data-theme=gray]) .chat-empty .dock-zone {width:min(83cqw,calc(var(--measure) * 1.2))}
+    :root:not([data-theme=gray]) .chat-empty #dock {
+      --control-size:34px; --control-icon:19px;
+      padding:18px 15px 13px; border-radius:29px;
+    }
+    :root:not([data-theme=gray]) .chat-empty #dock :is(#input,#formattedInput) {font-size:calc(var(--chat-size) + 2px)}
+  }
+}
+@media(pointer:coarse) {
+  :root:not([data-theme=gray]) .chat-empty #dock {--control-size:40px}
+}

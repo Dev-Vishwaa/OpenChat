@@ -1,0 +1,121 @@
+/* The browser and file editor share the same resizable column. */
+#openBrowser[aria-expanded=true] {background:var(--hover);color:var(--txt)}
+.browsing :is(.preview-modal-title,#downloadModalBtn) {display:none}
+.browsing .preview-modal-header {padding:9px 10px;gap:2px;border-bottom:0}
+#browserToolbar {display:flex;align-items:center;flex:1;min-width:0;gap:2px}
+#browserBack svg {transform:rotate(180deg)}
+#browserExternal:not([href]) {opacity:.45;pointer-events:none}
+#browserAddress {
+    background:var(--bg);border:1px solid var(--line2);border-radius:10px;color:var(--txt);
+    flex:1;min-width:0;margin-inline:4px;height:33px;font-size:12px;padding:0 10px;text-overflow:ellipsis
+}
+#browserAddress:focus {outline:1px solid var(--acc2);outline-offset:0}
+#browserZoom {
+    display:flex;align-items:center;flex:none;gap:1px;padding:2px;margin-inline:2px;
+    border:1px solid var(--line2);border-radius:10px;color:var(--dim)
+}
+#browserZoom button {
+    display:grid;place-items:center;width:var(--control-size);height:var(--control-size);border-radius:7px;
+    font-size:12px;font-variant-numeric:tabular-nums
+}
+#browserZoom button:hover:enabled {background:var(--hover);color:var(--txt)}
+#browserZoom #browserZoomReset {width:42px;color:var(--txt)}
+/* The hidden file editor remains mounted under the browser, including unsaved drafts. */
+.browsing :is(#workspace,#previewModalBody,#editArtifact,#askArtifact) {display:none!important}
+.browsing .preview-modal-header {border-bottom:1px solid var(--line)}
+#browserSurface {flex:1;position:relative;min-height:0;min-width:0;overflow:hidden;background:var(--bg)}
+#browserViewport {display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline-offset:-2px}
+#browserNotice {
+    display:grid;place-items:center;position:absolute;inset:0;padding:22px;
+    color:var(--dim);font-size:13px;text-align:center;background:var(--bg);text-wrap:balance
+}
+#browserSurface.busy::after {
+    content:"";position:absolute;top:0;left:0;height:2px;width:36%;background:var(--acc2);
+    animation:browser-loading 1.2s ease-in-out infinite alternate
+}
+@keyframes browser-loading {to{transform:translateX(180%)}}
+@media(prefers-reduced-motion:reduce){#browserSurface.busy::after{animation:none;width:100%}}
+#artifactChip,.artifact-source {
+    display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;font-size:12px;color:var(--dim);
+}
+#artifactChip {margin:0 0 9px 3px;background:#252525;border:1px solid #484848;padding:2px 3px 2px 9px;border-radius:9px}
+#artifactChip .icon,.artifact-source .icon {width:14px;height:14px}
+#artifactLabel,.artifact-source span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#removeArtifact {display:grid;place-items:center;width:24px;height:24px;border-radius:6px;flex:none}
+#removeArtifact:hover {background:var(--line2)}
+.artifact-source {margin:0 5px 6px;max-width:88%;text-decoration:none}
+.artifact-source .icon,#artifactChip>.icon {color:var(--acc2)}
+#askArtifact {padding:5px 9px;color:var(--acc2);font-weight:550;font-size:12px;border-radius:7px}
+#askArtifact:hover {background:var(--hover)}
+.preview-modal-dialog {container-type:inline-size}
+@container (max-width:460px) {
+    .browsing .preview-modal-header {
+        display:grid;grid-template-columns:auto auto auto minmax(0,1fr) auto;gap:5px 2px
+    }
+    #browserToolbar {display:contents}
+    #browserAddress {grid-area:1/1/2/5}
+    .browsing .preview-modal-actions {grid-area:1/5}
+    #browserBack {grid-area:2/1}
+    #browserForward {grid-area:2/2}
+    #browserReload {grid-area:2/3}
+    #browserZoom {grid-area:2/4;justify-self:center}
+    #browserExternal {grid-area:2/5}
+}
+@container(max-width:420px) {
+    .preview-modal-header {padding:8px;gap:4px}
+    .preview-modal-actions {gap:2px}
+    .browsing .preview-modal-header {padding-inline:6px}
+    .browsing .preview-modal-header {--control-size:32px}
+}
+@container(max-width:485px) {
+    .sidebar-collapsed #chatPane header {gap:3px;padding-right:7px}
+}
+@media(min-width:1040px) {
+    @container(max-width:460px) {
+        .sidebar-collapsed #chatPane header {padding-left:207px}
+        .sidebar-collapsed #chatPane .telemetry {display:none}
+        .sidebar-collapsed #chatPane #taskToggle {padding-inline:6px;max-width:66px;overflow:hidden;text-overflow:ellipsis}
+    }
+}
+
+/* Leave the stage scrollable everywhere except the narrow strip of ticks. */
+#turnMap {
+    position:absolute;left:0;width:32px;display:flex;flex-direction:column;justify-content:center;
+    pointer-events:none;z-index:6;user-select:none
+}
+#turnTicks {
+    position:relative;flex:0 1 auto;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;
+    pointer-events:auto;padding-block:4px
+}
+.turn-tick {height:12px;width:100%;display:flex;align-items:center;padding-left:7px;outline-offset:-2px}
+.turn-tick::after {content:"";display:block;width:6px;height:2px;border-radius:1px;background:#595959;
+                   transition:width .12s,background .12s}
+.turn-tick.marked::after {background:var(--acc2);width:11px}
+.turn-tick[aria-current]::after {width:15px;background:#c5c5c5}
+.turn-tick:has(+ .turn-tick + .peeking)::after,.turn-tick.peeking + * + *::after {width:12px}
+.turn-tick:has(+ .peeking)::after,.turn-tick.peeking + *::after {width:17px}
+.turn-tick.peeking::after,.turn-tick:focus-visible::after {width:23px;background:#fff}
+.turn-tick.marked:is([aria-current],.peeking)::after {background:var(--acc2)}
+#turnPeek {
+    position:absolute;left:100%;width:min(322px,calc(100cqw - 48px));padding-left:8px;
+    pointer-events:auto;color:var(--txt);font-size:13px;line-height:1.48
+}
+#jumpToTurn {
+    display:block;width:100%;background:#2e2e2e;border:1px solid #383838;border-radius:13px;
+    text-align:left;box-shadow:0 6px 22px #0003;padding:10px 12px;overflow-wrap:anywhere
+}
+#turnPrompt,#turnAnswer {display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical}
+#turnPrompt {padding-right:26px;font-weight:620;-webkit-line-clamp:2}
+#turnAnswer {color:#bcbcbc;white-space:pre-line;margin-top:5px;-webkit-line-clamp:3}
+#turnAnswer:empty {display:none}
+#markTurn {position:absolute;right:3px;top:3px;width:32px;height:32px;color:var(--faint)}
+#markTurn svg {width:15px;height:15px}
+#markTurn[aria-pressed=true] svg {color:var(--acc2);fill:var(--acc2)}
+#chatPane:has(#turnMap:not([hidden])) #stage {padding-left:36px}
+@container(max-width:580px) {
+    #turnMap {width:22px}
+    .turn-tick {height:18px;padding-left:4px}
+    .turn-tick::after {max-width:15px}
+    #chatPane:has(#turnMap:not([hidden])) #stage {padding-left:25px}
+}
+@media (pointer:coarse) {.turn-tick {height:26px}}
