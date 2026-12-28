@@ -1,4 +1,4 @@
-# OpenChat
+# OpenChat AI | Research, Documents & Intelligent Agents
 
 OpenChat is a locally hosted AI chat workspace with a browser interface, file tools, specialist bots and an Android companion. The Python server runs on your computer and connects to configured model providers for AI responses.
 
