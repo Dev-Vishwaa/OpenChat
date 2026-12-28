@@ -1,19 +1,36 @@
-# OpenChat AI | Research, Documents & Intelligent Agents
+<div align="center">
+
+# OpenChat AI
+
+**A local-first AI workspace for research, real document generation, custom bots, and Android — with zero cloud lock-in.**
 
 [![CI](https://github.com/Dev-Vishwaa/OpenChat/actions/workflows/ci.yml/badge.svg)](https://github.com/Dev-Vishwaa/OpenChat/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Dev-Vishwaa/OpenChat?label=APK%20release&color=0ea5e9)](https://github.com/Dev-Vishwaa/OpenChat/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
 
-OpenChat is a locally hosted AI chat workspace with a browser interface, document and research tools, user-created custom bots, and an Android companion. The Python server runs on your machine (bound to loopback) and connects to your configured model providers.
+<p>
+  <img src="docs/screenshots/theme-turquoise.png" alt="OpenChat Turquoise theme" width="230" />
+  <img src="docs/screenshots/theme-pink.png" alt="OpenChat Blue & Pink theme" width="230" />
+  <img src="docs/screenshots/theme-amber.png" alt="OpenChat Orange & Amber theme" width="230" />
+</p>
 
-## Features
+[Quick Start](#quick-start) · [Download Android APK](https://github.com/Dev-Vishwaa/OpenChat/releases/latest) · [Custom Bots](#create-your-own-bots) · [Docs](#documentation)
 
-- **Multi-model chat** — Connect to NVIDIA Nemotron by default, with optional Google Gemini support (`GEMINI_API_KEY`).
-- **Custom bots (no pre-built clutter)** — Start clean and create your own bots with custom names, instructions, avatars, models, and optional per-bot API keys. Mention them with `@` in chat (multiple mentioned bots review in parallel and the first writes the final reply).
-- **Projects & memory** — Organize conversations into projects and manage reusable notes.
-- **Document & media generation** — Create and preview Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), PDF, and standalone web apps.
-- **Web research & tool transparency** — Search the web, compare sources with inline citations, and follow live tool activity.
-- **Local voice & Android companion** — Local dictation, text-to-speech, a USB-paired Android companion (`android/`), and a standalone Android app (`OpenChat-Android/`).
+</div>
+
+---
+
+## Why OpenChat?
+
+Most AI chat wrappers stop at text. OpenChat gives you a private, loopback-bound desktop workspace (plus Android support) that actually researches, builds, and exports real deliverables:
+
+- **Real files, not markdown walls** — Generate and preview editable **Word (`.docx`)**, **Excel (`.xlsx`)**, **PowerPoint (`.pptx`)**, **PDF**, and standalone **HTML/JS web apps**.
+- **Deep web research with inline citations** — Run multi-query searches, compare sources, and inspect live tool activity as it happens.
+- **Zero-clutter custom bots** — No pre-built bots cluttering your sidebar. Create your own with custom names, instructions, models, avatars, and optional per-bot API keys — then `@mention` up to five to review in parallel.
+- **Free to start** — Connects to **NVIDIA Nemotron 3.5 Lightning** by default via NVIDIA Build's free serverless API, with optional **Google Gemini** (`GEMINI_API_KEY`).
+- **Private & loopback-only** — Runs on `127.0.0.1`, keeps `.env` and provider keys off the frontend, redacts secrets from logs and streamed text, and runs custom scripts inside disposable Docker sandboxes.
+- **Desktop + Android** — Use the full browser app on Windows/Linux, pair a phone over USB with the signed [Companion APK](https://github.com/Dev-Vishwaa/OpenChat/releases/latest), or build the standalone Android app in `OpenChat-Android/`.
 
 ## Requirements
 
@@ -29,9 +46,7 @@ The setup script installs Python dependencies and Playwright Chromium. See [SETU
 
 1. Visit [NVIDIA Build](https://build.nvidia.com/) and sign in or create an account.
 2. Find **Nemotron 3.5 Lightning** and select **Get API Key**.
-3. Copy the key into `backend/.env` as shown below.
-
-Keep your API keys private — never commit `backend/.env` or paste keys into issues or pull requests.
+3. Copy the key into `backend/.env` (never commit `.env` or paste keys into public issues).
 
 ## Quick start
 
@@ -42,13 +57,13 @@ setup.bat
 copy backend\.env.example backend\.env
 ```
 
-Edit `backend\.env` and set your key:
+Add your key to `backend\.env`:
 
 ```dotenv
 NEMOTRON_API_KEY=your_nvidia_api_key
 ```
 
-Then start OpenChat:
+Launch:
 
 ```bat
 start.bat
@@ -67,14 +82,23 @@ Set `NEMOTRON_API_KEY` in `backend/.env`, then run:
 ./start.sh
 ```
 
-The launcher opens the local OpenChat session in Brave when available and binds strictly to loopback (`127.0.0.1`, `localhost`, or `::1`).
+The launcher opens OpenChat in Brave when available and binds strictly to loopback (`127.0.0.1`, `localhost`, or `::1`).
 
-## Creating your own bots
+## Android companion APK
 
-OpenChat ships with **no pre-built bots** so your sidebar stays clean:
+Download the signed companion APK and its checksum from **[GitHub Releases](https://github.com/Dev-Vishwaa/OpenChat/releases/latest)**:
 
-- **Standalone Android (`OpenChat-Android/`)** — Open **Bots → Create your first bot** (or **Manage bots → Create bot**), give it a name, pick a mascot, write its instructions, and optionally set a dedicated provider, model, or API key.
-- **Desktop (`frontend/` + `integrations/rakazo/`)** — Create custom bots in the paired **Bots** workspace, then invoke them directly in chat using `@YourBotName`.
+- [`OpenChat.apk`](https://github.com/Dev-Vishwaa/OpenChat/releases/latest/download/OpenChat.apk)
+- [`OpenChat.apk.sha256`](https://github.com/Dev-Vishwaa/OpenChat/releases/latest/download/OpenChat.apk.sha256)
+
+Place `OpenChat.apk` in the repo root and follow [android/README.md](android/README.md) to pair over USB.
+
+## Create your own bots
+
+OpenChat ships with **no pre-built bots** so you build only the assistants you actually want:
+
+- **Standalone Android (`OpenChat-Android/`)** — Open **Bots → Create your first bot** (or **Manage bots → Create bot**), set a name, mascot, instructions, and optional dedicated model/API key.
+- **Desktop (`frontend/` + `integrations/rakazo/`)** — Create custom bots in the paired **Bots** workspace and mention them with `@YourBotName` right inside main chat.
 
 ## Project layout
 
@@ -87,6 +111,7 @@ OpenChat ships with **no pre-built bots** so your sidebar stays clean:
 | `integrations/rakazo/` | Optional local bot workspace integration |
 | `tests/` | Automated Python unit tests (offline) |
 | `verification/` | Browser rendering, Docker round-trip, and benchmark scripts |
+| `docs/screenshots/` | Theme preview screenshots |
 
 ## Tests
 
@@ -104,12 +129,18 @@ Run `python run.py --check` to verify local dependencies (Chromium, Docker, spee
 
 - [Setup and usage guide](SETUP.md)
 - [Android companion guide](android/README.md)
+- [Standalone Android guide](OpenChat-Android/README.md)
 - [Bot integration guide](integrations/rakazo/README.md)
 - [Release notes](CHANGELOG.md)
 - [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 
-## License
+## Contributing & License
 
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).  
 Released under the [MIT License](LICENSE).
+
+<div align="center">
+<sub>If OpenChat is useful to you, consider giving the repo a ⭐ so others can find it!</sub>
+</div>

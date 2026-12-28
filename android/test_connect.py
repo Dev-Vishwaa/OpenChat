@@ -13,6 +13,8 @@ from android import connect as client
 
 class AndroidCompanion(unittest.TestCase):
     def test_apk_hash(self):
+        if not client.APK.is_file():
+            self.skipTest("OpenChat.apk is distributed via GitHub Releases")
         expected=(client.HERE/"OpenChat.apk.sha256").read_text("ascii").split()[0]
         self.assertEqual(hashlib.sha256(client.APK.read_bytes()).hexdigest(),expected)
 
@@ -52,14 +54,21 @@ class AndroidCompanion(unittest.TestCase):
                 return "failed" if failure else "Status: ok"
             if command[0]=="reverse":return ""
             self.fail("Unexpected command")
-        with tempfile.TemporaryDirectory() as tools, \
-                patch.object(client,"ADB",fake_adb:=Path(tools)/"adb.exe"), \
-                patch.object(client,"adb",usb),patch.object(client,"ready_server",return_value="local"), \
-                patch.object(client.local_session,"launch_url",return_value="http://127.0.0.1:8000/login#launch="+payload), \
-                contextlib.redirect_stdout(io.StringIO()) as output:
+        with tempfile.TemporaryDirectory() as tools:
+            fake_adb=Path(tools)/"adb.exe"
             fake_adb.write_bytes(b"")
-            client.connect(disconnect)
-            self.assertNotIn(payload,output.getvalue())
+            fake_apk=Path(tools)/"OpenChat.apk"
+            fake_apk.write_bytes(b"apk")
+            fake_sha=Path(tools)/"OpenChat.apk.sha256"
+            fake_sha.write_text(hashlib.sha256(b"apk").hexdigest()+"  OpenChat.apk\n",encoding="ascii")
+            with patch.object(client,"ADB",fake_adb), \
+                    patch.object(client,"APK",fake_apk), \
+                    patch.object(client,"HERE",Path(tools)), \
+                    patch.object(client,"adb",usb),patch.object(client,"ready_server",return_value="local"), \
+                    patch.object(client.local_session,"launch_url",return_value="http://127.0.0.1:8000/login#launch="+payload), \
+                    contextlib.redirect_stdout(io.StringIO()) as output:
+                client.connect(disconnect)
+                self.assertNotIn(payload,output.getvalue())
 
     def test_install_and_existing_tunnel(self):
         self.exercise()

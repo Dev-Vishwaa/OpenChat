@@ -40,6 +40,8 @@ OpenChat-Android/.signing/
 OpenChat-Android/.build/
 OpenChat-Android/assets/mascots/
 OpenChat-Android/assets/logo.jpg
+OpenChat-Android/tests/results/**/*.png
+/OpenChat.apk
 *.idsig
 *.keystore
 *.jks
