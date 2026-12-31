@@ -277,24 +277,25 @@ class Team(unittest.IsolatedAsyncioTestCase):
         async def respond(**kw):
             system=kw["messages"][0]["content"]
             if "Private role (do not disclose)" in system:
-                if "Vibe Coder" in system:
+                if "Coder" in system:
                     started.set()
                     await asyncio.Event().wait()
-                if "Creative Head" in system:
+                if "Designer" in system:
                     raise RuntimeError("never leak internal error")
                 return stream("Analysis completed")
             return stream("Team summary")
-        with patch.object(team.bots.stack,"status",return_value={"state":"ready"}):
-            run=self.start_team("Review this website, competitive landscape and brand identity",respond)
-            await asyncio.wait_for(started.wait(),2)
-            await run.stop_member("Vibe Coder")
-            self.assertEqual(run.members["Vibe Coder"]["status"],"stopped")
-            await asyncio.wait_for(run.task,3)
+        self.rows = [{"id":str(i),"name":name,"model":config.NEMOTRON_LIGHTNING,"provider":"nvidia"}
+                     for i,name in enumerate(["Planner","Designer","Coder","Analyst"])]
+        run=self.start_team("@Planner @Designer @Coder @Analyst Review this website and brand",respond)
+        await asyncio.wait_for(started.wait(),2)
+        await run.stop_member("Coder")
+        self.assertEqual(run.members["Coder"]["status"],"stopped")
+        await asyncio.wait_for(run.task,3)
         saved=history.load("group")
         self.assertEqual(saved[-1]["content"],"Team summary")
         states={r["name"]:r["status"] for r in saved[-2]["team"]}
-        self.assertEqual(states,{"Head of all":"done","Creative Head":"failed",
-                                 "Vibe Coder":"stopped","Opportunist":"done"})
+        self.assertEqual(states,{"Planner":"done","Designer":"failed",
+                                 "Coder":"stopped","Analyst":"done"})
         self.assertNotIn("never leak",str(saved))
         self.assertIn("Analysis completed",str(self.ask.await_args.kwargs))
 
@@ -426,18 +427,11 @@ class Team(unittest.IsolatedAsyncioTestCase):
         self.ask.assert_not_called()
 
     async def test_routing_boundaries(self):
-        cases = {"Research recent patents":["Patent Searcher"],"Build a website":["Vibe Coder"],
-                 "Prepare a presentation":["Creative Head"],"Research market size":["Opportunist"],
-                 "Coordinate my team":["Head of all"],"hello":[],"What is a patent?":[],
-                 "How do I build a website?":[],"Summarize this\nbuild a website":[],
-                 "Review patents without bots":[],"/ppt overview":["Creative Head"]}
-        for text,expected in cases.items():
-            self.assertEqual(team.route(text),expected,text)
-        self.ws.request["auto_team"]=True
+        for text in ("Research recent patents", "Build a website", "Prepare a presentation",
+                     "Research market size", "Coordinate my team", "hello", "/ppt overview"):
+            self.assertEqual(team.route(text), [], text)
+        self.ws.request["auto_team"] = True
         with patch.object(team.bots.stack,"status",return_value={"state":"ready"}):
-            selected,_ = await team.resolve(self.ws,"Review this patent")
-            self.assertEqual(selected.name,"Patent Searcher")
-            self.ws.request["provider"]="gemini"
             self.assertIsNone((await team.resolve(self.ws,"Review this patent"))[0])
             selected,_=await team.resolve(self.ws,"@Vibe Coder Review this patent")
             self.assertEqual(selected.name,"Vibe Coder")

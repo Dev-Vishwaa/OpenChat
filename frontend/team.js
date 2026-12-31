@@ -1,17 +1,6 @@
 const Team = (() => {
-    const mascots = new Map([
-        ['opportunist','scout'], ['head of all','lead'], ['creative head','artist'],
-        ['patent searcher','researcher'], ['vibe coder','coder']
-    ]);
-    function addMascot(label,name) {
-        const role=mascots.get(name.replace(/ · Lead$/,'').trim().toLowerCase());
-        if (!role) return;
-        const avatar=document.createElement('span');
-        avatar.className='oc-mascot';
-        avatar.dataset.mascot=role;
-        avatar.setAttribute('aria-hidden','true');
-        label.prepend(avatar);
-    }
+    // Pre-built bot mascots removed; user-created bots use their own avatars or initials.
+    function addMascot() {}
     const input = document.getElementById('input');
     const pick = document.getElementById('teamPick');
     const menu = document.getElementById('teamMenu');

@@ -6,7 +6,7 @@ Run [start.bat](../start.bat) for the regular OpenChat desktop session in Brave.
 
 ## Android 8 or later
 
-[OpenChat.apk](../OpenChat.apk) is a signed companion for your PC. It opens the live OpenChat interface in a Brave Custom Tab. The same conversations, bot workspace, files and activity are available through your running PC. The phone does not run the Python server, Docker or models. The app icon opens a connection guide when your PC is unavailable.
+[OpenChat.apk](https://github.com/Dev-Vishwaa/OpenChat/releases/latest/download/OpenChat.apk) is a signed companion for your PC. Download it from [GitHub Releases](https://github.com/Dev-Vishwaa/OpenChat/releases/latest) and place it in the project root before running the USB helper. It opens the live OpenChat interface in a Brave Custom Tab. The same conversations, bot workspace, files and activity are available through your running PC. The phone does not run the Python server, Docker or models. The app icon opens a connection guide when your PC is unavailable.
 
 1. Install **Brave Browser** on your phone. Use the stable version.
 2. Connect the phone with a data-capable USB cable. Enable USB debugging in Android Developer options and unlock the phone. Only authorize a PC you trust.
