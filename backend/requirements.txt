@@ -19,5 +19,5 @@ vosk==0.3.45
 urllib3==2.8.0
 certifi==2026.5.20
 Pillow==13.0.0
-pypdf==6.21.4
+pypdf==7.4.2
 pywin32==312; sys_platform == "win32"
